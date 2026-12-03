@@ -3,11 +3,7 @@
     scroll-margin-top: var(--navbar-height);
     padding: 0 var(--page-gutter) var(--space-5);
     color: var(--color-text);
-    background-color: var(--color-surface-card);
-    background-image:
-      linear-gradient(var(--color-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-    background-size: var(--grid-size) var(--grid-size);
+    background: transparent;
   }
 
   .callout {
