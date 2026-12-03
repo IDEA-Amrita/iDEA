@@ -1,10 +1,12 @@
 @layer components {
   .heroContent {
+    --hero-copy-offset: clamp(2.75rem, 9.3vh, 6rem);
     position: relative;
     z-index: var(--z-content);
     display: flex;
     min-height: 100dvh;
-    padding: clamp(5rem, 10vh, 8rem) var(--page-gutter) var(--space-8);
+    padding: calc(clamp(5rem, 10vh, 8rem) + var(--hero-copy-offset))
+      var(--page-gutter) var(--space-8);
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -22,6 +24,29 @@
     text-align: center;
     text-transform: uppercase;
     transition-delay: 0.05s;
+  }
+
+  .kicker,
+  .supportingCopy {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .kicker::before,
+  .supportingCopy::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -0.8rem -1.25rem;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--color-surface-page) 96%, transparent);
+    filter: blur(0.9rem);
+    pointer-events: none;
+  }
+
+  .kicker::before {
+    inset-block: -0.5rem;
+    filter: blur(0.65rem);
   }
 
   .wordmark {
@@ -56,6 +81,12 @@
     }
   }
 
+  .supportingCopy {
+    display: grid;
+    justify-items: center;
+    margin-block: var(--hero-copy-offset) var(--space-6);
+  }
+
   .tagline {
     margin-top: var(--space-2);
     color: var(--color-text);
@@ -64,25 +95,28 @@
     font-weight: 600;
     letter-spacing: var(--tracking-label);
     text-align: center;
-    transition-delay: 0.16s;
   }
 
   .description {
     max-width: 42rem;
-    margin-block: var(--space-4) var(--space-6);
+    margin-top: var(--space-4);
     color: var(--color-text);
     font-size: var(--text-body);
     font-weight: 500;
     line-height: 1.55;
     text-align: center;
     text-wrap: balance;
-    transition-delay: 0.22s;
   }
 
   .kicker,
-  .tagline,
-  .description {
-    transition: all 0.35s var(--ease-out);
+  .supportingCopy {
+    transition:
+      opacity 0.35s var(--ease-out),
+      transform 0.35s var(--ease-out);
+  }
+
+  .supportingCopy {
+    transition-delay: 0.16s;
   }
 
   .destinations {
@@ -105,7 +139,8 @@
 
   @media (max-width: 40rem) {
     .heroContent {
-      padding-top: 5.5rem;
+      --hero-copy-offset: clamp(2rem, 6.5vh, 3.5rem);
+      padding-top: calc(5.5rem + var(--hero-copy-offset));
     }
     .kicker {
       margin-bottom: clamp(2.5rem, 5vh, 4rem);
@@ -129,14 +164,18 @@
 
   @media (max-height: 40rem) {
     .heroContent {
+      --hero-copy-offset: 2.25rem;
       min-height: 40rem;
-      padding-block: 4rem 3rem;
+      padding-block: calc(4rem + var(--hero-copy-offset)) 3rem;
     }
     .kicker {
       margin-bottom: var(--space-2);
     }
+    .supportingCopy {
+      margin-bottom: var(--space-4);
+    }
     .description {
-      margin-block: var(--space-2) var(--space-4);
+      margin-top: var(--space-2);
     }
   }
 
@@ -145,8 +184,7 @@
   }
 
   .heroBlank .kicker,
-  .heroBlank .tagline,
-  .heroBlank .description,
+  .heroBlank .supportingCopy,
   .heroBlank .destinations > li {
     opacity: 0;
     pointer-events: none;
