@@ -19,7 +19,7 @@ This repository contains the official iDEA website, including an interactive pro
 
 ## Developer jargon
 
-- Node.js 22.12 or newer
+- Node.js 22.22.2+, 24.15.0+, or 26 and newer
 - npm 10 or newer
 - React 19
 - TypeScript 6
