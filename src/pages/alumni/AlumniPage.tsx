@@ -127,7 +127,7 @@ export default function AlumniPage({
           );
         }
 
-        // 2. ScrollTrigger batch animation for Alumni Cards
+        // 2. One-time ScrollTrigger batch animation for Alumni Cards
         const cardSelector = styles.card ? `.${styles.card}` : "article";
         const cards =
           pageRef.current?.querySelectorAll<HTMLElement>(cardSelector);
@@ -138,8 +138,8 @@ export default function AlumniPage({
 
         ScrollTrigger.batch(cards, {
           start: "top 88%",
-          end: "bottom 12%",
           interval: 0.08,
+          once: true,
           onEnter: (batch) => {
             gsap.to(batch, {
               opacity: 1,
@@ -148,39 +148,8 @@ export default function AlumniPage({
               duration: 0.65,
               stagger: 0.07,
               ease: "power3.out",
-              overwrite: "auto",
-            });
-          },
-          onLeave: (batch) => {
-            gsap.to(batch, {
-              opacity: 0.2,
-              y: -20,
-              scale: 0.98,
-              duration: 0.4,
-              stagger: 0.03,
-              ease: "power2.in",
-              overwrite: "auto",
-            });
-          },
-          onEnterBack: (batch) => {
-            gsap.to(batch, {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.55,
-              stagger: 0.05,
-              ease: "power3.out",
-              overwrite: "auto",
-            });
-          },
-          onLeaveBack: (batch) => {
-            gsap.to(batch, {
-              opacity: 0,
-              y: 36,
-              scale: 0.96,
-              duration: 0.35,
-              stagger: 0.03,
-              ease: "power2.in",
+              force3D: true,
+              clearProps: "transform,opacity",
               overwrite: "auto",
             });
           },
