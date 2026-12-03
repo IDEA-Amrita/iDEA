@@ -37,9 +37,7 @@ export default function useSectionNavigation() {
         "(prefers-reduced-motion: reduce)",
       ).matches;
       if (lenis) {
-        const offset = -getScrollOffset(id);
         lenis.scrollTo(target, {
-          offset,
           immediate: immediate || reduceMotion,
         });
       } else {
@@ -136,7 +134,8 @@ export default function useSectionNavigation() {
     let lastScrollingDown = false;
     const updateHeroVisibility = () => {
       if (!hero) return;
-      const next = hero.getBoundingClientRect().bottom <= 0;
+      const next =
+        hero.getBoundingClientRect().bottom <= getScrollOffset("about") + 2;
       if (next !== lastPastHero) {
         lastPastHero = next;
         setIsPastHero(next);

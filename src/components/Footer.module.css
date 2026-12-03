@@ -8,7 +8,6 @@
       linear-gradient(var(--color-grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
     background-size: var(--grid-size) var(--grid-size);
-    border-top: var(--border-thin) solid var(--color-border);
   }
 
   .callout {
