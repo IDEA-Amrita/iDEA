@@ -12,12 +12,21 @@
     line-height: var(--leading-body);
     color: var(--color-text);
     background-color: var(--color-surface-page);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: calc(-1 * var(--grid-size)) 0;
+    z-index: -1;
+    pointer-events: none;
     background-image:
       linear-gradient(var(--color-grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
     background-size: var(--grid-size) var(--grid-size);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    transform: translate3d(0, var(--grid-parallax-y, 0px), 0);
   }
 
   html {

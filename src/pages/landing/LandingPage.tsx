@@ -1,4 +1,4 @@
-import { type ComponentType } from "react";
+import { useRef, type ComponentType } from "react";
 import useSectionNavigation from "../../hooks/useSectionNavigation";
 import { useGsapAnimations } from "../../animations/useGsapAnimations";
 import Footer from "../../components/Footer";
@@ -35,7 +35,8 @@ interface LandingPageProps {
 export default function LandingPage({
   onNavigateAlumni,
 }: LandingPageProps = {}) {
-  useGsapAnimations();
+  const mainRef = useRef<HTMLElement>(null);
+  useGsapAnimations(mainRef);
   const {
     activeSection,
     navigateTo,
@@ -52,7 +53,7 @@ export default function LandingPage({
         Skip to content
       </a>
       <Navbar visible={isNavbarVisible} hasRail={isPastHero} />
-      <main id="main-content" tabIndex={-1}>
+      <main id="main-content" tabIndex={-1} ref={mainRef}>
         <HomeSection {...sharedProps} />
         <div className={styles.indexedLayout}>
           <div className={styles.railScope}>
