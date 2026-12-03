@@ -17,15 +17,27 @@
   }
 
   body::before {
+    --g: var(--grid-size);
+    --s: calc(var(--g) / 4);
+    --m: color-mix(in srgb, var(--color-grid) 45%, #0000);
     content: "";
     position: fixed;
-    inset: calc(-1 * var(--grid-size)) 0;
+    inset: calc(-1 * var(--g)) 0;
     z-index: -1;
     pointer-events: none;
     background-image:
-      linear-gradient(var(--color-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-    background-size: var(--grid-size) var(--grid-size);
+      radial-gradient(circle at 1px 1px, var(--color-border) 1.1px, #0000 0),
+      linear-gradient(var(--color-grid) 1px, #0000 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, #0000 1px),
+      linear-gradient(var(--m) 1px, #0000 1px),
+      linear-gradient(90deg, var(--m) 1px, #0000 1px);
+    background-size:
+      var(--g) var(--g),
+      var(--g) var(--g),
+      var(--g) var(--g),
+      var(--s) var(--s),
+      var(--s) var(--s);
+    mask: radial-gradient(90% 82% at 50% 45%, #000 55%, #0000);
     transform: translate3d(0, var(--grid-parallax-y, 0px), 0);
   }
 
