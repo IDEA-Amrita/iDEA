@@ -51,10 +51,10 @@
     --shadow-offset-md: 0.3125rem 0.3125rem 0 var(--color-shadow);
 
     /* Motion and layers */
-    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    --duration-fast: 120ms;
-    --duration-base: 240ms;
-    --duration-slow: 600ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-fast: 280ms;
+    --duration-base: 380ms;
+    --duration-slow: 650ms;
     --z-content: 1;
     --z-navigation: 20;
     --z-overlay: 40;
