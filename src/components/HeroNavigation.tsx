@@ -61,8 +61,10 @@ export default function HeroNavigation({
           </span>
         )}
       </h1>
-      <p className={styles.tagline}>{texts.home.tagline}</p>
-      <p className={styles.description}>{texts.home.description}</p>
+      <div className={styles.supportingCopy}>
+        <p className={styles.tagline}>{texts.home.tagline}</p>
+        <p className={styles.description}>{texts.home.description}</p>
+      </div>
       <nav className={styles.heroNav} aria-label="Primary navigation">
         <ul className={styles.destinations}>
           {sections

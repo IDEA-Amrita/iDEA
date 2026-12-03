@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, fireEvent, act } from "@testing-library/react";
+import { render, fireEvent, act } from "@testing-library/react";
 import BrainHeroBackground from "./BrainHeroBackground";
 
 describe("BrainHeroBackground", () => {
@@ -56,5 +56,24 @@ describe("BrainHeroBackground", () => {
 
     expect(onSync).toHaveBeenCalled();
     expect(onComplete).toHaveBeenCalled();
+  });
+
+  it("settles the intro without replacing the artwork", async () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<BrainHeroBackground isIntro />);
+      await act(async () => {});
+
+      const svg = container.querySelector("#brain-svg");
+      expect(svg?.parentElement).toHaveClass("intro");
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(2000);
+      });
+
+      expect(svg?.parentElement).not.toHaveClass("intro");
+      expect(container.querySelector("#brain-svg")).toBe(svg);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

@@ -19,49 +19,80 @@
     transform: translateX(-50%);
     pointer-events: none;
   }
+}
 
-  .scrollCue {
-    position: absolute;
-    z-index: calc(var(--z-content) + 1);
-    bottom: var(--space-5);
-    left: 50%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking-label);
-    text-decoration: none;
-    transform: translateX(-50%);
-    cursor: pointer;
-    transition:
-      opacity var(--duration-normal) var(--ease-out),
-      color var(--duration-fast) var(--ease-out);
-    user-select: none;
+/* Each shape completes a whole number of cycles in 48 seconds. */
+@property --brain-idle-clock {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --brain-idle-mix {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes brainIdleClock {
+  to {
+    --brain-idle-clock: 48;
   }
-  .scrollCueHidden {
-    opacity: 0;
-    pointer-events: none;
+}
+
+@keyframes brainIdleMix {
+  to {
+    --brain-idle-mix: 1;
   }
-  .scrollCue:hover {
-    color: var(--color-action-hover);
-  }
-  .arrowCircle {
-    display: grid;
-    width: 2rem;
-    height: 2rem;
-    place-items: center;
-    border-radius: 50%;
-    transition: background-color var(--duration-fast) var(--ease-out);
-  }
-  .scrollCue:hover .arrowCircle,
-  .scrollCue:focus-visible .arrowCircle {
-    background: var(--color-surface-accent);
-  }
-  @media (max-height: 40rem) {
-    .scrollCue {
-      display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (opacity: abs(-1)) and (opacity: mod(1, 2)) {
+    .page [data-brain-idle] {
+      --brain-idle-steps: 1440;
+      animation:
+        brainIdleClock 48s steps(var(--brain-idle-steps)) infinite,
+        brainIdleMix 0.85s steps(25) both;
+    }
+
+    .page
+      [data-brain-idle]
+      :global(:is(.brainPath, .brainRect, .brainCircle, .brainEllipse)) {
+      --cycle-progress: mod(
+        calc(
+          1 + var(--brain-idle-clock) * var(--cycles, 15) / 48 - var(--phase, 0)
+        ),
+        1
+      );
+      --triangle: calc(1 - abs(1 - 2 * var(--cycle-progress)));
+      /* Smoothstep rounds the peaks of the phase-shifted triangle wave. */
+      --idle-amount: calc(
+        var(--brain-idle-mix) * var(--triangle) * var(--triangle) *
+          (3 - 2 * var(--triangle))
+      );
+    }
+
+    .page [data-brain-idle] :global(.brainPath) {
+      stroke-dashoffset: calc(var(--len, 600px) * var(--idle-amount));
+      opacity: calc(1 - 0.25 * var(--idle-amount));
+    }
+
+    .page
+      [data-brain-idle]
+      :global(:is(.brainRect, .brainCircle, .brainEllipse)) {
+      opacity: calc(1 - 0.85 * var(--idle-amount));
+    }
+
+    @media (max-width: 48rem) {
+      .page [data-brain-idle] {
+        --brain-idle-steps: 1152;
+      }
+
+      .page [data-brain-idle] :global(.brainPath) {
+        stroke-dashoffset: calc(
+          var(--len, 600px) * var(--idle-amount)
+        ) !important;
+      }
     }
   }
 }
