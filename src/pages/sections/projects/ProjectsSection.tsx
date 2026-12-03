@@ -18,7 +18,7 @@ export default function ProjectsSection() {
     <PageShell id="projects" aria-labelledby="projects-title">
       <SectionShell className={styles.section} aria-labelledby="projects-title">
         <div className={styles.layout} data-animate="projects-layout">
-          <div className={styles.period}>
+          <div className={styles.period} data-animate="projects-period">
             <p className={styles.year}>
               Latest project intake · {academicYear}
             </p>

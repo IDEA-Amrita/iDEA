@@ -34,7 +34,7 @@ export default function FaqSection() {
             <SectionTitle sectionId="faq" id="faq-title">
               Frequently Asked Questions
             </SectionTitle>
-            <p className={styles.subtitle}>
+            <p className={styles.subtitle} data-animate="section-subtitle">
               Everything you need to know about joining, building, and growing
               with iDEA.
             </p>

@@ -44,9 +44,10 @@ export default function ContributeSection() {
             <SectionTitle sectionId="contribute" id="contribute-title">
               Get Involved & Contribute
             </SectionTitle>
-            <p className={styles.subtitle}>
-              Whether you want to pitch an idea, join an active project, or
-              connect with fellow builders, here is how to get started.
+            <p className={styles.subtitle} data-animate="section-subtitle">
+              Whether you want to pitch an idea, join an active project,
+              <br />
+              or connect with fellow builders, here is how to get started.
             </p>
           </div>
 
@@ -86,7 +87,7 @@ export default function ContributeSection() {
                 <p className={styles.copy}>
                   Explore our open-source repositories, pick up
                   beginner-friendly issues, or collaborate on live campus
-                  software alongside fellow iDEators.
+                  software alongside fellow iDEAtors.
                 </p>
               </div>
               <div className={styles.buttonGroup}>
