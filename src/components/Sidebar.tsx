@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import isModifiedClick from "../utils/isModifiedClick";
 import { sections, type SectionId } from "../config/sections";
 import classNames from "../utils/classNames";
@@ -80,6 +80,7 @@ export default function Sidebar({
                 active && styles.currentItem,
               )}
               key={section.id}
+              style={{ "--rail-index": index } as CSSProperties}
             >
               <a
                 className={styles.railLink}
@@ -94,9 +95,6 @@ export default function Sidebar({
                 <span className={styles.dot} aria-hidden="true" />
                 <span className={styles.railLabel}>{section.label}</span>
               </a>
-              {index < sections.length - 1 && (
-                <span className={styles.connector} aria-hidden="true" />
-              )}
             </li>
           );
         })}

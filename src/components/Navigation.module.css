@@ -98,8 +98,48 @@
     width: var(--sidebar-width);
     background: transparent;
     flex-direction: column;
-    transition: none;
   }
+
+  @media (width > 40rem) and (prefers-reduced-motion: no-preference) {
+    .rail {
+      translate: 0;
+      transition:
+        opacity 320ms var(--ease-out),
+        translate 420ms var(--ease-out);
+    }
+
+    .rail[data-visible="false"] {
+      transform: none;
+      translate: -0.65rem 0;
+    }
+
+    .rail .progress,
+    .rail .railLabel {
+      opacity: 1;
+      translate: 0;
+      transition:
+        opacity 260ms var(--ease-out),
+        translate 360ms var(--ease-out),
+        color var(--duration-fast) var(--ease-out);
+    }
+
+    .rail[data-visible="true"] .railLabel {
+      transition-delay:
+        calc(35ms + var(--rail-index, 0) * 28ms),
+        calc(35ms + var(--rail-index, 0) * 28ms), 0ms;
+    }
+
+    .rail[data-visible="false"] :is(.progress, .railLabel) {
+      opacity: 0;
+      translate: -0.45rem 0;
+    }
+
+    .rail:focus-within .railLabel {
+      transition-duration: 0ms;
+      transition-delay: 0ms;
+    }
+  }
+
   .progress {
     margin-bottom: var(--space-4);
     color: var(--color-text-muted);
@@ -183,17 +223,6 @@
   .completedItem .dot {
     background: var(--color-action-hover);
     border-color: var(--color-action-hover);
-  }
-  .connector {
-    width: var(--border-strong);
-    margin-left: 0.6875rem;
-    min-height: var(--space-3);
-    flex: 1;
-    background: var(--color-border);
-    transition: background-color var(--duration-base) var(--ease-out);
-  }
-  .completedItem .connector {
-    background: var(--color-action-hover);
   }
   .railLink:hover .dot {
     border-color: var(--color-action);
@@ -363,9 +392,6 @@
     .activeOrb {
       width: 0.875rem;
       height: 0.875rem;
-    }
-    .connector {
-      display: none;
     }
     .railLabel {
       max-width: 100%;

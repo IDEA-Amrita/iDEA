@@ -4,7 +4,12 @@
     scroll-margin-top: 0;
     color: var(--color-text);
     background: transparent;
-    border-bottom: var(--border-thin) solid var(--color-border);
+  }
+
+  @media (max-width: 40rem) {
+    .page:not([id="home"]) {
+      scroll-margin-top: 1rem;
+    }
   }
 
   .section {

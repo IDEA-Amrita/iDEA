@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import LandingPage from "./pages/landing/LandingPage";
 import ThemeProvider from "./providers/ThemeProvider";
 import AppErrorBoundary from "./components/AppErrorBoundary";
+import { useReducedMotion } from "./hooks/useReducedMotion";
 import { ReactLenis, useLenis } from "lenis/react";
 
 const AlumniPage = lazy(() => import("./pages/alumni/AlumniPage"));
@@ -16,44 +17,51 @@ function getRoute(): "landing" | "alumni" {
   return "landing";
 }
 
-function LenisScrollTriggerSync() {
+function LenisScrollTriggerSync({ enabled }: { enabled: boolean }) {
   const lenis = useLenis();
   useEffect(() => {
-    if (!lenis || typeof window === "undefined") return;
+    if (!lenis || !enabled) return;
     if (import.meta.env.MODE === "test") return;
     let disposed = false;
     let cleanup: (() => void) | undefined;
+    // Give Lenis a clock immediately, then hand it to GSAP once loaded.
+    const tick = () => {
+      lenis.raf(performance.now());
+    };
+    const fallback = () => {
+      tick();
+      frame = window.requestAnimationFrame(fallback);
+    };
+    let frame = window.requestAnimationFrame(fallback);
     void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
-      ([gsapModule, scrollTriggerModule]) => {
+      ([{ gsap }, { ScrollTrigger }]) => {
         if (disposed) return;
-        const gsap = gsapModule.gsap;
-        const ScrollTrigger = scrollTriggerModule.ScrollTrigger;
+        window.cancelAnimationFrame(frame);
         gsap.registerPlugin(ScrollTrigger);
-        gsap.ticker.lagSmoothing(0);
-        const onLenisScroll = () => {
+        const unsubscribe = lenis.on("scroll", () => {
           ScrollTrigger.update();
-        };
-        const onLoad = () => {
-          ScrollTrigger.refresh();
-        };
-        if (typeof lenis.on === "function") lenis.on("scroll", onLenisScroll);
-        window.addEventListener("load", onLoad);
+        });
+        gsap.ticker.add(tick, false, true);
         cleanup = () => {
-          if (typeof lenis.off === "function")
-            lenis.off("scroll", onLenisScroll);
-          window.removeEventListener("load", onLoad);
+          unsubscribe();
+          gsap.ticker.remove(tick);
         };
+      },
+      () => {
+        /* Keep the native frame loop if the animation bundle fails. */
       },
     );
     return () => {
       disposed = true;
+      window.cancelAnimationFrame(frame);
       cleanup?.();
     };
-  }, [lenis]);
+  }, [lenis, enabled]);
   return null;
 }
 
 export default function App() {
+  const reduceMotion = useReducedMotion();
   const [route, setRoute] = useState<"landing" | "alumni">(getRoute);
 
   useEffect(() => {
@@ -71,7 +79,7 @@ export default function App() {
   const navigateToAlumni = useCallback(() => {
     window.history.pushState({}, "", "/alumni");
     setRoute("alumni");
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
   const navigateToLanding = useCallback((section = "team") => {
@@ -82,8 +90,16 @@ export default function App() {
   return (
     <ThemeProvider>
       <AppErrorBoundary>
-        <ReactLenis root options={{ smoothWheel: true, syncTouch: false }}>
-          <LenisScrollTriggerSync />
+        <ReactLenis
+          root
+          options={{
+            autoRaf: false,
+            smoothWheel: !reduceMotion,
+            syncTouch: false,
+            lerp: 0.23,
+          }}
+        >
+          <LenisScrollTriggerSync enabled={!reduceMotion} />
           {route === "alumni" ? (
             <Suspense fallback={null}>
               <AlumniPage
