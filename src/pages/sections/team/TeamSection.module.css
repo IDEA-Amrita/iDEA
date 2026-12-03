@@ -34,14 +34,15 @@
 
   .alumniCallout {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-    margin-top: clamp(2.25rem, 3.5vw, 3.25rem);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem 1rem;
+    margin-top: var(--space-5);
     max-width: 32rem;
   }
 
   .alumniText {
+    flex: 1 1 14rem;
     margin: 0;
     color: var(--color-text-muted);
     font-size: var(--text-sm);
@@ -49,34 +50,11 @@
   }
 
   .alumniButton {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    align-self: flex-start;
-    padding: 0.375rem 0.875rem;
-    color: var(--color-text);
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: var(--radius-pill);
-    font-size: var(--text-xs);
-    font-weight: 500;
-    text-decoration: none;
-    cursor: pointer;
-    transition:
-      color var(--duration-fast) var(--ease-out),
-      background-color var(--duration-fast) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out),
-      transform var(--duration-fast) var(--ease-out);
-  }
-
-  .alumniButton:hover {
-    color: var(--color-action-hover);
-    background: rgba(255, 255, 255, 0.04);
-    border-color: var(--color-action);
-    transform: translateX(2px);
+    flex: 0 1 auto;
   }
 
   .alumniArrow {
+    flex-shrink: 0;
     transition: transform var(--duration-fast) var(--ease-out);
   }
 
@@ -203,6 +181,29 @@
     list-style: none;
   }
 
+  .groupHeading {
+    display: grid;
+    gap: 0.2rem;
+    padding-block: 0.6rem;
+  }
+
+  .groupNames {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .nameSeparator {
+    color: var(--color-action);
+    font-weight: 600;
+  }
+
   .members {
     display: flex;
     flex-wrap: nowrap;
@@ -229,10 +230,10 @@
     border: var(--border-thin) solid var(--color-border);
     border-radius: var(--radius-md);
     transition:
-      border-color var(--duration-fast) var(--ease-out),
-      background-color var(--duration-fast) var(--ease-out),
-      transform var(--duration-fast) var(--ease-out),
-      box-shadow var(--duration-fast) var(--ease-out);
+      border-color var(--duration-base) var(--ease-out),
+      background-color var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
   }
 
   .memberCard:hover {

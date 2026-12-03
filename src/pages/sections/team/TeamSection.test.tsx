@@ -3,6 +3,7 @@ import { renderWithProviders, screen, within } from "../../../test/render";
 import Team from "./TeamSection";
 import faculty from "../../../data/faculty";
 import { teamGroups } from "../../../data/team";
+import type { TeamMember } from "../../../types/content";
 
 describe("Team", () => {
   it("renders the roster and opens and closes role panels", async () => {
@@ -22,8 +23,17 @@ describe("Team", () => {
       "src",
       "/faculty/vedaj_sir.webp",
     );
+    for (const group of teamGroups) {
+      const names = group.members
+        .filter((member: TeamMember) => member.status === "filled")
+        .map((member) => member.name)
+        .join(" ");
+      expect(
+        screen.getByRole("button", { name: `${group.label} ${names}`.trim() }),
+      ).toHaveAttribute("aria-expanded", "false");
+    }
     const vicePresidents = screen.getByRole("button", {
-      name: "VICE PRESIDENTS",
+      name: /^VICE PRESIDENTS\b/,
     });
     expect(vicePresidents).toHaveAttribute("aria-expanded", "false");
     await user.click(vicePresidents);
