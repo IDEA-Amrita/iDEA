@@ -1,8 +1,8 @@
 import js from "@eslint/js";
 import globals from "globals";
-import importPlugin from "eslint-plugin-import";
-import jsxA11y from "eslint-plugin-jsx-a11y";
-import react from "eslint-plugin-react";
+import { createTypeScriptImportResolver } from "eslint-import-resolver-typescript";
+import importPlugin from "eslint-plugin-import-x";
+import jsxA11y from "eslint-plugin-jsx-a11y-x";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
@@ -24,7 +24,6 @@ export default tseslint.config(
   {
     files: ["**/*.{js,jsx}"],
     plugins: {
-      react,
       "react-hooks": reactHooks,
       "react-refresh": reactRefresh,
     },
@@ -39,7 +38,6 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.flat.recommended.rules,
       ...reactRefresh.configs.vite.rules,
-      "react/jsx-uses-vars": "error",
       "no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
     },
   },
@@ -52,9 +50,8 @@ export default tseslint.config(
     files: productionFiles,
     ignores: testFiles,
     plugins: {
-      import: importPlugin,
-      "jsx-a11y": jsxA11y,
-      react,
+      "import-x": importPlugin,
+      "jsx-a11y-x": jsxA11y,
       "react-hooks": reactHooks,
       "react-refresh": reactRefresh,
     },
@@ -66,21 +63,19 @@ export default tseslint.config(
       },
     },
     settings: {
-      "import/resolver": {
-        typescript: true,
-      },
+      "import-x/parsers": { "@typescript-eslint/parser": [".ts", ".tsx"] },
+      "import-x/resolver-next": [createTypeScriptImportResolver()],
     },
     rules: {
-      ...jsxA11y.flatConfigs.recommended.rules,
+      ...jsxA11y.configs.recommended.rules,
       ...reactHooks.configs.flat.recommended.rules,
       ...reactRefresh.configs.vite.rules,
-      "react/jsx-uses-vars": "error",
       "@typescript-eslint/consistent-type-imports": [
         "error",
         { prefer: "type-imports", fixStyle: "inline-type-imports" },
       ],
       "@typescript-eslint/no-explicit-any": "error",
-      "import/no-cycle": ["error", { maxDepth: Infinity }],
+      "import-x/no-cycle": "error",
     },
   },
   {
@@ -130,7 +125,6 @@ export default tseslint.config(
       },
     },
     plugins: {
-      react,
       "react-hooks": reactHooks,
       "react-refresh": reactRefresh,
     },
