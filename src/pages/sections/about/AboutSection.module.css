@@ -53,6 +53,16 @@
     display: flex;
     flex-direction: column;
     width: 100%;
+    padding: clamp(var(--space-5), 3.5vw, var(--space-7));
+    border-radius: var(--radius-xl);
+    background: var(--color-surface-card);
+    border: var(--border-thin) solid var(--color-border);
+    box-shadow: var(--shadow-soft);
+  }
+
+  :global([data-theme="light"]) .logoFrame {
+    background: #181816;
+    border-color: rgba(14, 14, 14, 0.14);
   }
 
   .image {
@@ -68,12 +78,6 @@
     filter: drop-shadow(0 0.5rem 1.5rem rgba(0, 0, 0, 0.15));
     pointer-events: none;
     user-select: none;
-  }
-
-  :global([data-theme="light"]) .image {
-    filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.55))
-      drop-shadow(0 0 2px rgba(0, 0, 0, 0.35))
-      drop-shadow(0 0.75rem 2rem rgba(0, 0, 0, 0.12));
   }
 
   .pedestal {
@@ -110,9 +114,20 @@
 
   .dynamicConnector {
     position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
     overflow: visible;
     z-index: 1;
+  }
+
+  .section[data-connected] .pedestalLine {
+    background: transparent;
+  }
+
+  .section[data-connected] .highlights {
+    border-bottom-color: transparent;
   }
 
   .highlights {
@@ -150,10 +165,6 @@
 
     .content {
       padding: 0;
-    }
-
-    .connectorWrapper {
-      display: none;
     }
 
     .image {
