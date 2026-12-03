@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { PageShell, SectionShell } from "../../../components/Layout";
 import SectionTitle from "../../../components/SectionTitle";
 import texts from "../../../data/texts";
@@ -8,58 +8,50 @@ export default function AboutSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const highlightsRef = useRef<HTMLUListElement>(null);
   const lineRef = useRef<HTMLSpanElement>(null);
-  const [connector, setConnector] = useState<{
-    width: number;
-    height: number;
-    left: number;
-    top: number;
-    isUpward: boolean;
-  } | null>(null);
+  const [connectorPath, setConnectorPath] = useState<string>();
 
-  useEffect(() => {
-    function updateConnector() {
-      if (!sectionRef.current || !highlightsRef.current || !lineRef.current)
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const highlights = highlightsRef.current;
+    const line = lineRef.current;
+    if (!section || !highlights || !line) return;
+    const desktop = window.matchMedia("(width > 56rem)");
+
+    const updateConnector = () => {
+      if (!desktop.matches) {
+        setConnectorPath(undefined);
         return;
-
-      if (window.innerWidth < 896) {
-        setConnector(null);
+      }
+      const bounds = section.getBoundingClientRect();
+      const list = highlights.getBoundingClientRect();
+      const pedestal = line.getBoundingClientRect();
+      const startX = list.right - bounds.left;
+      const startY = list.bottom - bounds.top - 1.5;
+      const endX = pedestal.left - bounds.left;
+      const endY = pedestal.top - bounds.top + pedestal.height / 2;
+      if (endX <= startX || !list.width || !pedestal.width) {
+        setConnectorPath(undefined);
         return;
       }
 
-      const sRect = sectionRef.current.getBoundingClientRect();
-      const hRect = highlightsRef.current.getBoundingClientRect();
-      const lRect = lineRef.current.getBoundingClientRect();
-
-      const startX = hRect.right - sRect.left;
-      const startY = hRect.bottom - sRect.top;
-      const endX = lRect.left - sRect.left;
-      const endY = lRect.top - sRect.top + 1.5;
-
-      const width = endX - startX;
-      const deltaY = startY - endY;
-      const height = Math.abs(deltaY);
-
-      if (width > 5 && height > 2) {
-        setConnector({
-          width,
-          height,
-          left: startX,
-          top: Math.min(startY, endY),
-          isUpward: deltaY > 0,
-        });
-      } else {
-        setConnector(null);
-      }
-    }
+      // Horizontal control points keep the curve tangent to both straight runs.
+      const handle = (endX - startX) * 0.48;
+      setConnectorPath(
+        `M ${String(list.left - bounds.left + 1.5)} ${String(startY)} H ${String(startX)} ` +
+          `C ${String(startX + handle)} ${String(startY)}, ${String(endX - handle)} ${String(endY)}, ${String(endX)} ${String(endY)} ` +
+          `H ${String(pedestal.right - bounds.left - 1.5)}`,
+      );
+    };
 
     updateConnector();
-    window.addEventListener("resize", updateConnector);
     const observer = new ResizeObserver(updateConnector);
-    if (highlightsRef.current) observer.observe(highlightsRef.current);
-    if (lineRef.current) observer.observe(lineRef.current);
+    observer.observe(section);
+    for (const column of section.children) observer.observe(column);
+    observer.observe(highlights);
+    desktop.addEventListener("change", updateConnector);
 
     return () => {
-      window.removeEventListener("resize", updateConnector);
+      desktop.removeEventListener("change", updateConnector);
       observer.disconnect();
     };
   }, []);
@@ -69,6 +61,7 @@ export default function AboutSection() {
       <SectionShell
         ref={sectionRef}
         className={styles.section}
+        data-connected={connectorPath ? "" : undefined}
         aria-labelledby="about-title"
       >
         <div className={styles.content}>
@@ -112,49 +105,18 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {connector && (
+        {connectorPath && (
           <svg
             className={styles.dynamicConnector}
-            style={{
-              left: connector.left,
-              top: connector.top,
-              width: connector.width,
-              height: connector.height,
-            }}
-            viewBox={[0, 0, connector.width, connector.height].join(" ")}
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
           >
             <path
-              d={
-                connector.isUpward
-                  ? [
-                      "M 0",
-                      (connector.height - 1.5).toFixed(1),
-                      "C",
-                      (connector.width * 0.45).toFixed(1),
-                      (connector.height - 1.5).toFixed(1),
-                      ",",
-                      (connector.width * 0.55).toFixed(1),
-                      "1.5 ,",
-                      connector.width.toFixed(1),
-                      "1.5",
-                    ].join(" ")
-                  : [
-                      "M 0 1.5 C",
-                      (connector.width * 0.45).toFixed(1),
-                      "1.5 ,",
-                      (connector.width * 0.55).toFixed(1),
-                      (connector.height - 1.5).toFixed(1),
-                      ",",
-                      connector.width.toFixed(1),
-                      (connector.height - 1.5).toFixed(1),
-                    ].join(" ")
-              }
+              d={connectorPath}
               stroke="var(--color-border)"
               strokeWidth="3"
-              vectorEffect="non-scaling-stroke"
+              strokeLinecap="round"
             />
           </svg>
         )}
