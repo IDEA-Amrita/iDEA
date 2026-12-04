@@ -1,11 +1,29 @@
 import axe from "axe-core";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { renderWithProviders, screen, within } from "../test/render";
 import { socialLinks } from "../config/socialLinks";
 import { clubContact } from "../config/clubContact";
 import Footer from "./Footer";
 
 describe("Footer", () => {
+  it("links to Events from Explore and supports client-side navigation", async () => {
+    const navigate = vi.fn();
+    const { user } = renderWithProviders(
+      <Footer onNavigateEvents={navigate} />,
+    );
+    const explore = screen.getByRole("navigation", {
+      name: "Footer navigation",
+    });
+    const events = within(explore).getByRole("link", { name: "Events" });
+    expect(events).toHaveAttribute("href", "/events");
+    await user.click(events);
+    expect(navigate).toHaveBeenCalledOnce();
+    expect(within(explore).getByRole("link", { name: "Team" })).toHaveAttribute(
+      "href",
+      "/#team",
+    );
+  });
+
   it("provides social links in a footer landmark", async () => {
     const { container } = renderWithProviders(<Footer />);
     const footer = screen.getByRole("contentinfo");

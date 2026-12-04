@@ -37,6 +37,8 @@ export default function useSectionNavigation() {
         "(prefers-reduced-motion: reduce)",
       ).matches;
       if (lenis) {
+        // On return from a standalone page, its shorter scroll limit can still be cached.
+        if (immediate) lenis.resize();
         lenis.scrollTo(target, {
           immediate: immediate || reduceMotion,
         });

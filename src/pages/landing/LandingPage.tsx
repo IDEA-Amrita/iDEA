@@ -30,10 +30,12 @@ const sectionComponents: Record<
 
 interface LandingPageProps {
   onNavigateAlumni?: (() => void) | undefined;
+  onNavigateEvents?: (() => void) | undefined;
 }
 
 export default function LandingPage({
   onNavigateAlumni,
+  onNavigateEvents,
 }: LandingPageProps = {}) {
   const mainRef = useRef<HTMLElement>(null);
   useGsapAnimations(mainRef);
@@ -73,7 +75,7 @@ export default function LandingPage({
           </div>
         </div>
       </main>
-      <Footer onNavigate={navigateTo} />
+      <Footer onNavigate={navigateTo} onNavigateEvents={onNavigateEvents} />
 
       <IconButton
         className={classNames(
