@@ -56,7 +56,10 @@ export default function LandingPage({
       </a>
       <Navbar visible={isNavbarVisible} hasRail={isPastHero} />
       <main id="main-content" tabIndex={-1} ref={mainRef}>
-        <HomeSection {...sharedProps} />
+        <HomeSection
+          onNavigate={navigateTo}
+          onNavigateEvents={onNavigateEvents}
+        />
         <div className={styles.indexedLayout}>
           <div className={styles.railScope}>
             <Sidebar

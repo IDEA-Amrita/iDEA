@@ -3,13 +3,20 @@ import { renderWithProviders, screen, act } from "../../../test/render";
 import HomeSection from "./HomeSection";
 
 describe("HomeSection", () => {
-  it("renders hero wordmark and navigation buttons", () => {
-    renderWithProviders(<HomeSection onNavigate={vi.fn()} />);
+  it("renders hero navigation and opens the Events page", async () => {
+    const openEvents = vi.fn();
+    const { user } = renderWithProviders(
+      <HomeSection onNavigate={vi.fn()} onNavigateEvents={openEvents} />,
+    );
     expect(screen.getByRole("heading", { name: "iDEA" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "About" })).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Contribute" }),
     ).toBeInTheDocument();
+    const link = screen.getByRole("link", { name: "View events" });
+    expect(link).toHaveAttribute("href", "/events");
+    await user.click(link);
+    expect(openEvents).toHaveBeenCalledOnce();
   });
 
   it("records session storage flag when completed", async () => {
