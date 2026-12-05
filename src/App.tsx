@@ -6,11 +6,21 @@ import { useReducedMotion } from "./hooks/useReducedMotion";
 import { ReactLenis, useLenis } from "lenis/react";
 
 const AlumniPage = lazy(() => import("./pages/alumni/AlumniPage"));
+const EventsPage = lazy(() => import("./pages/events/EventsPage"));
 
-function getRoute(): "landing" | "alumni" {
+type Route = "landing" | "alumni" | "events";
+
+function getRoute(): Route {
   if (typeof window === "undefined") return "landing";
   const path = window.location.pathname.toLowerCase();
   const hash = window.location.hash.toLowerCase();
+  if (
+    path === "/events" ||
+    path === "/events/" ||
+    (path === "/" && hash === "#events")
+  ) {
+    return "events";
+  }
   if (path === "/alumni" || path.startsWith("/alumni/") || hash === "#alumni") {
     return "alumni";
   }
@@ -62,7 +72,7 @@ function LenisScrollTriggerSync({ enabled }: { enabled: boolean }) {
 
 export default function App() {
   const reduceMotion = useReducedMotion();
-  const [route, setRoute] = useState<"landing" | "alumni">(getRoute);
+  const [route, setRoute] = useState(getRoute);
 
   useEffect(() => {
     const handleLocationChange = () => {
@@ -76,9 +86,9 @@ export default function App() {
     };
   }, []);
 
-  const navigateToAlumni = useCallback(() => {
-    window.history.pushState({}, "", "/alumni");
-    setRoute("alumni");
+  const navigateToPage = useCallback((page: "alumni" | "events") => {
+    window.history.pushState({}, "", `/${page}`);
+    setRoute(page);
     window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
@@ -100,19 +110,30 @@ export default function App() {
           }}
         >
           <LenisScrollTriggerSync enabled={!reduceMotion} />
-          {route === "alumni" ? (
-            <Suspense fallback={null}>
-              <AlumniPage
-                onBack={() => {
-                  navigateToLanding("team");
-                }}
-                onNavigateHome={() => {
-                  navigateToLanding("home");
-                }}
-              />
-            </Suspense>
+          {route === "landing" ? (
+            <LandingPage
+              onNavigateAlumni={() => {
+                navigateToPage("alumni");
+              }}
+              onNavigateEvents={() => {
+                navigateToPage("events");
+              }}
+            />
           ) : (
-            <LandingPage onNavigateAlumni={navigateToAlumni} />
+            <Suspense fallback={null}>
+              {route === "events" ? (
+                <EventsPage onNavigate={navigateToLanding} />
+              ) : (
+                <AlumniPage
+                  onBack={() => {
+                    navigateToLanding("team");
+                  }}
+                  onNavigateHome={() => {
+                    navigateToLanding("home");
+                  }}
+                />
+              )}
+            </Suspense>
           )}
         </ReactLenis>
       </AppErrorBoundary>

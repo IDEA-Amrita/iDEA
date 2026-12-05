@@ -7,6 +7,7 @@ import Footer from "../../components/Footer";
 import ThemeToggle from "../../components/ThemeToggle";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import classNames from "../../utils/classNames";
+import frame from "../StandalonePage.module.css";
 import styles from "./AlumniPage.module.css";
 
 interface GsapModule {
@@ -96,7 +97,7 @@ export default function AlumniPage({
       ctx = gsap.context(() => {
         // 1. Staggered reveal for Header, Pills, and Grid Metadata
         const topBar = pageRef.current?.querySelector(
-          styles.topBar ? `.${styles.topBar}` : "header",
+          frame.topBar ? `.${frame.topBar}` : "header",
         );
         const header = pageRef.current?.querySelector(
           styles.header ? `.${styles.header}` : "section",
@@ -229,11 +230,11 @@ export default function AlumniPage({
 
   return (
     <>
-      <main ref={pageRef} className={styles.page} id="alumni-content">
-        <header className={styles.topBar}>
+      <main ref={pageRef} className={frame.page} id="alumni-content">
+        <header className={frame.topBar}>
           <button
             type="button"
-            className={styles.backButton}
+            className={frame.backButton}
             onClick={handleBack}
             aria-label="Back to Core Team"
           >
@@ -254,7 +255,7 @@ export default function AlumniPage({
             <span>Back to Core Team</span>
           </button>
 
-          <a href="/#home" className={styles.brandLink} onClick={handleHome}>
+          <a href="/#home" className={frame.brandLink} onClick={handleHome}>
             iDEA
           </a>
 

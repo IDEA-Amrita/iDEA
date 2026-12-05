@@ -22,12 +22,14 @@ const socialIcons = {
 
 export interface FooterProps {
   contact?: ClubContact;
-  onNavigate?: (section: SectionId) => void;
+  onNavigate?: ((section: SectionId) => void) | undefined;
+  onNavigateEvents?: (() => void) | undefined;
 }
 
 export default function Footer({
   contact = clubContact,
   onNavigate,
+  onNavigateEvents,
 }: FooterProps) {
   return (
     <footer className={styles.footer}>
@@ -43,7 +45,7 @@ export default function Footer({
           </h2>
         </div>
         <ButtonLink
-          href="#contribute"
+          href="/#contribute"
           variant="primary"
           onClick={(event) => {
             if (isModifiedClick(event)) return;
@@ -71,7 +73,7 @@ export default function Footer({
               <li key={section.id}>
                 <a
                   className={styles.footerLink}
-                  href={`#${section.id}`}
+                  href={`/#${section.id}`}
                   onClick={(event) => {
                     if (isModifiedClick(event)) return;
                     if (onNavigate) {
@@ -84,6 +86,19 @@ export default function Footer({
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                className={styles.footerLink}
+                href="/events"
+                onClick={(event) => {
+                  if (isModifiedClick(event) || !onNavigateEvents) return;
+                  event.preventDefault();
+                  onNavigateEvents();
+                }}
+              >
+                Events
+              </a>
+            </li>
           </ul>
         </nav>
         <div className={styles.connect}>

@@ -1,0 +1,157 @@
+@layer components {
+  .content {
+    max-width: 64rem;
+    margin: var(--section-padding-y) auto 0;
+    overflow-wrap: anywhere;
+  }
+
+  .heading,
+  .dateline {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .heading h1 {
+    font-size: var(--text-heading);
+    line-height: var(--leading-tight);
+  }
+
+  .jump,
+  .eventTitle a:hover {
+    color: var(--color-action-hover);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .jump {
+    padding-block: var(--space-2);
+    font-weight: 600;
+  }
+
+  .section {
+    margin-top: var(--space-7);
+  }
+
+  .section h2 {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-heading-sm);
+    line-height: var(--leading-tight);
+    scroll-margin-top: var(--space-5);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .card {
+    height: 100%;
+    overflow: hidden;
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    scroll-margin-top: var(--space-5);
+  }
+
+  .card:target {
+    border-color: var(--color-action);
+  }
+
+  .dateline {
+    align-items: center;
+    border-bottom: var(--border-thin) solid var(--color-border);
+    padding: var(--space-3) var(--space-5);
+    background: var(--color-surface-card);
+  }
+
+  .section[data-status="upcoming"] .dateline {
+    background: var(--color-surface-accent);
+  }
+
+  .dateline time {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dateline strong {
+    font-size: var(--text-heading-sm);
+    line-height: var(--leading-tight);
+  }
+
+  .sample {
+    padding: var(--space-1) var(--space-2);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs);
+  }
+
+  .poster {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: contain;
+    background: var(--color-surface-card);
+  }
+
+  .details {
+    padding: var(--space-5);
+  }
+
+  .category,
+  .venue {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .category {
+    color: var(--color-action-hover);
+    font-weight: 600;
+  }
+
+  .eventTitle {
+    margin: var(--space-1) 0;
+    font-size: var(--text-heading-sm);
+    line-height: 1.2;
+  }
+
+  .eventTitle a {
+    text-decoration: none;
+  }
+
+  .description,
+  .empty {
+    margin-top: var(--space-4);
+    color: var(--color-text-secondary);
+  }
+
+  .actions:not(:empty) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+  }
+
+  .content :focus-visible {
+    outline-color: var(--color-action-hover);
+  }
+
+  @media (max-width: 40rem) {
+    .heading {
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+  }
+}

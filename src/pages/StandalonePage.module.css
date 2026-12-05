@@ -1,0 +1,59 @@
+@layer components {
+  .page {
+    min-height: 100dvh;
+    padding: var(--space-6) var(--page-gutter) var(--section-padding-y);
+    max-width: var(--content-wide);
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .topBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-bottom: var(--space-5);
+    border-bottom: var(--border-thin) solid var(--color-border);
+  }
+
+  .backButton {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    color: var(--color-text);
+    background: var(--color-surface-card);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+
+  .backButton:hover {
+    color: var(--color-action-hover);
+    background: var(--color-surface-subtle);
+    border-color: var(--color-action);
+    transform: translateX(-2px);
+  }
+
+  .brandLink {
+    font-size: var(--text-heading-sm);
+    font-weight: 700;
+    font-family: var(--font-serif);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  @media (max-width: 36rem) {
+    .page {
+      padding: var(--space-4) var(--space-4) var(--section-padding-y);
+    }
+
+    .brandLink {
+      display: none;
+    }
+  }
+}

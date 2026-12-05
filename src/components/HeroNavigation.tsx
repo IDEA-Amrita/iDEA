@@ -2,13 +2,16 @@ import type { CSSProperties } from "react";
 import BrandStar from "./BrandStar";
 import isModifiedClick from "../utils/isModifiedClick";
 import texts from "../data/texts";
-import { sections, type SectionId } from "../config/sections";
+import { sections } from "../config/sections";
+import type { SectionNavigationProps } from "../types/navigation";
 import classNames from "../utils/classNames";
 import { ButtonLink } from "./Button";
 import styles from "./HeroNavigation.module.css";
 
-interface Props {
-  onNavigate: (section: SectionId) => void;
+interface Props extends Pick<
+  SectionNavigationProps,
+  "onNavigate" | "onNavigateEvents"
+> {
   stage?: "blank" | "wordmark" | "all";
   skipIntro?: boolean;
 }
@@ -19,6 +22,7 @@ const [kickerLead, kickerLocation] = texts.home.kicker.split(" · ");
 
 export default function HeroNavigation({
   onNavigate,
+  onNavigateEvents,
   stage = "all",
   skipIntro = false,
 }: Props) {
@@ -67,6 +71,18 @@ export default function HeroNavigation({
       </div>
       <nav className={styles.heroNav} aria-label="Primary navigation">
         <ul className={styles.destinations}>
+          <li>
+            <ButtonLink
+              href="/events"
+              onClick={(event) => {
+                if (isModifiedClick(event) || !onNavigateEvents) return;
+                event.preventDefault();
+                onNavigateEvents();
+              }}
+            >
+              View events
+            </ButtonLink>
+          </li>
           {sections
             .filter(({ id }) => id !== "home")
             .map((section, idx) => {
@@ -74,7 +90,7 @@ export default function HeroNavigation({
               return (
                 <li
                   key={section.id}
-                  style={{ "--btn-i": idx } as CSSProperties}
+                  style={{ "--btn-i": idx + 1 } as CSSProperties}
                 >
                   <ButtonLink
                     href={`#${section.id}`}
