@@ -77,6 +77,12 @@ export default function useSectionNavigation() {
 
     const update = () => {
       if (restoringHash) return;
+      const hasLayout = sectionElements.some(({ el }) => {
+        if (!el) return false;
+        const rect = el.getBoundingClientRect();
+        return rect.height > 0 || rect.top !== 0 || rect.bottom !== 0;
+      });
+      if (!hasLayout) return;
       let current: SectionId = "home";
       for (const { id, el } of sectionElements) {
         if (el && el.getBoundingClientRect().top <= cachedReadingLine) {

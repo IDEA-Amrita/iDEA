@@ -19,7 +19,10 @@ function shouldPlayIntro(): boolean {
   }
 }
 
-export default function HomeSection({ onNavigate }: SectionNavigationProps) {
+export default function HomeSection({
+  onNavigate,
+  onNavigateEvents,
+}: SectionNavigationProps) {
   const [firstVisit] = useState(shouldPlayIntro);
   const [stage, setStage] = useState<"blank" | "wordmark" | "all">(
     firstVisit ? "blank" : "all",
@@ -54,6 +57,7 @@ export default function HomeSection({ onNavigate }: SectionNavigationProps) {
         />
         <HeroNavigation
           onNavigate={onNavigate}
+          onNavigateEvents={onNavigateEvents}
           stage={stage}
           skipIntro={!firstVisit}
         />
