@@ -4,7 +4,15 @@ import { renderWithProviders, screen, within, act } from "../../test/render";
 
 import LandingPage from "./LandingPage";
 
-const destinations = ["home", "about", "team", "projects", "contribute", "faq"];
+const destinations = [
+  "home",
+  "about",
+  "team",
+  "projects",
+  "events-preview",
+  "contribute",
+  "faq",
+];
 describe("landing page", () => {
   beforeEach(() => {
     Element.prototype.scrollIntoView.mockClear();
@@ -19,11 +27,34 @@ describe("landing page", () => {
   it("renders document sections and the intended GitHub URL", () => {
     const { container } = renderWithProviders(<LandingPage />);
     expect(screen.getByRole("heading", { name: "iDEA" })).toBeVisible();
-    for (const id of destinations)
-      expect(container.querySelector(`section#${id}`)).toBeInTheDocument();
+    expect(
+      Array.from(
+        container.querySelectorAll("main section[id]"),
+        (section) => section.id,
+      ),
+    ).toEqual(destinations);
     expect(
       container.querySelector('a[href="https://github.com/IDEA-Amrita"]'),
     ).toHaveAttribute("href", "https://github.com/IDEA-Amrita");
+  });
+
+  it("shows upcoming and past event cards and links to the full Events page", async () => {
+    renderWithProviders(<LandingPage />);
+    const preview = within(screen.getByRole("region", { name: "Events" }));
+    const upcoming = await preview.findByRole("region", {
+      name: "Upcoming events",
+    });
+    const past = preview.getByRole("region", { name: "Past events" });
+    expect(within(upcoming).getAllByRole("article").length).toBeGreaterThan(0);
+    expect(within(past).getAllByRole("article").length).toBeGreaterThan(0);
+    expect(
+      preview.getByRole("link", { name: "View All Events" }),
+    ).toHaveAttribute("href", "/events");
+    expect(
+      within(screen.getByRole("contentinfo")).getByRole("link", {
+        name: "Events",
+      }),
+    ).toHaveAttribute("href", "/events");
   });
 
   it("mounts one navbar and scopes one sidebar to the indexed content", () => {
@@ -41,7 +72,7 @@ describe("landing page", () => {
     expect(scope.parentElement.parentElement).toBe(main);
     expect(
       scope.nextElementSibling.querySelectorAll("section[id]"),
-    ).toHaveLength(5);
+    ).toHaveLength(6);
     expect(main).not.toContainElement(screen.getByRole("contentinfo"));
     for (const id of destinations) {
       expect(document.getElementById(id)).not.toContainElement(sidebar);
@@ -74,21 +105,23 @@ describe("landing page", () => {
       const sidebar = container.querySelector(
         'nav[aria-label="Section navigation"]',
       );
-      expect(within(sidebar).getByText("1 of 6")).toBeInTheDocument();
+      expect(within(sidebar).getByText("1 of 7")).toBeInTheDocument();
       const observer = observers.find(
         ({ elements }) => elements.length === destinations.length,
       );
-      current = 3;
+      current = 4;
       act(() =>
         observer.callback([
-          { target: document.getElementById("projects"), isIntersecting: true },
+          {
+            target: document.getElementById("events-preview"),
+            isIntersecting: true,
+          },
         ]),
       );
-      expect(within(sidebar).getByText("4 of 6")).toBeInTheDocument();
-      expect(sidebar.querySelector('a[href="#projects"]')).toHaveAttribute(
-        "aria-current",
-        "location",
-      );
+      expect(within(sidebar).getByText("5 of 7")).toBeInTheDocument();
+      expect(
+        sidebar.querySelector('a[href="#events-preview"]'),
+      ).toHaveAttribute("aria-current", "location");
       unmount();
     } finally {
       vi.stubGlobal("IntersectionObserver", previousObserver);
@@ -153,6 +186,7 @@ describe("landing page", () => {
     ["About", "about"],
     ["Team", "team"],
     ["Projects", "projects"],
+    ["Events", "events-preview"],
     ["Contribute", "contribute"],
     ["FAQ", "faq"],
   ])("scrolls %s to its document section", async (name, id) => {
@@ -167,6 +201,26 @@ describe("landing page", () => {
       behavior: "smooth",
     });
     expect(Element.prototype.scrollIntoView.mock.instances.at(-1).id).toBe(id);
+  });
+
+  it("scrolls to Events from the sidebar without changing pages", async () => {
+    Element.prototype.getBoundingClientRect.mockImplementation(function () {
+      const top = (Math.max(0, destinations.indexOf(this.id)) - 3) * 1000;
+      return { top, bottom: top + 1000 };
+    });
+    const { user } = renderWithProviders(<LandingPage />);
+    const sidebar = screen.getByRole("navigation", {
+      name: "Section navigation",
+    });
+    await user.click(within(sidebar).getByRole("link", { name: "Events" }));
+    expect(Element.prototype.scrollIntoView.mock.instances.at(-1).id).toBe(
+      "events-preview",
+    );
+    expect(Element.prototype.scrollIntoView).toHaveBeenLastCalledWith({
+      block: "start",
+      behavior: "smooth",
+    });
+    expect(window.location.pathname).toBe("/");
   });
 
   it("persists the accessible theme selection on the document root", async () => {
@@ -241,15 +295,15 @@ describe("landing page", () => {
   });
 
   it("restores a bookmarked fragment with immediate scrolling", () => {
-    window.history.replaceState(null, "", "#projects");
+    window.history.replaceState(null, "", "#events-preview");
     renderWithProviders(<LandingPage />);
     expect(Element.prototype.scrollIntoView.mock.instances[0].id).toBe(
-      "projects",
+      "events-preview",
     );
     expect(Element.prototype.scrollIntoView).toHaveBeenCalledWith({
       block: "start",
       behavior: "instant",
     });
-    expect(window.location.hash).toBe("#projects");
+    expect(window.location.hash).toBe("#events-preview");
   });
 });
