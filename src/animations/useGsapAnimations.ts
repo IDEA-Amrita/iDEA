@@ -239,6 +239,11 @@ export function useGsapAnimations(mainRef: RefObject<HTMLElement | null>) {
             }
           }
 
+          const events = main.querySelector("#events-preview");
+          if (events) {
+            addHeaderReveal(createSectionTimeline(events), events);
+          }
+
           // 4. Contribute section
           const contribute = main.querySelector("#contribute");
           if (contribute) {

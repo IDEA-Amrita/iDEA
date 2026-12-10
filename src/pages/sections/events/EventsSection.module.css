@@ -1,0 +1,5 @@
+@layer components {
+  .section {
+    padding: var(--section-padding-y) var(--page-gutter);
+  }
+}

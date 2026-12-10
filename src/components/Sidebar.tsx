@@ -18,13 +18,12 @@ export default function Sidebar({
   onNavigate,
 }: SidebarProps) {
   const listRef = useRef<HTMLUListElement>(null);
+  const activeDotRef = useRef<HTMLSpanElement>(null);
   const currentIndex = sections.findIndex(({ id }) => id === activeSection);
 
   useEffect(() => {
     const list = listRef.current;
-    const dot = list?.getElementsByClassName(styles.dot ?? "dot")[
-      currentIndex
-    ] as HTMLElement | undefined;
+    const dot = activeDotRef.current;
     if (!list || !dot) return;
     const update = () => {
       const listRect = list.getBoundingClientRect();
@@ -54,7 +53,7 @@ export default function Sidebar({
       window.cancelAnimationFrame(resizeFrame);
       window.removeEventListener("resize", onResize);
     };
-  }, [currentIndex, visible]);
+  }, [activeSection, visible]);
 
   return (
     <nav
@@ -68,9 +67,9 @@ export default function Sidebar({
         {currentIndex + 1} of {sections.length}
       </p>
       <ul className={styles.railList} ref={listRef}>
-        <span className={styles.activeOrb} aria-hidden="true" />
-        {sections.map((section, index) => {
-          const active = index === currentIndex;
+        <li className={styles.activeOrb} aria-hidden="true" />
+        {sections.map(({ id, label }, index) => {
+          const active = id === activeSection;
           const completed = index < currentIndex;
           return (
             <li
@@ -79,21 +78,25 @@ export default function Sidebar({
                 completed && styles.completedItem,
                 active && styles.currentItem,
               )}
-              key={section.id}
+              key={id}
               style={{ "--rail-index": index } as CSSProperties}
             >
               <a
                 className={styles.railLink}
-                href={`#${section.id}`}
+                href={`#${id}`}
                 aria-current={active ? "location" : undefined}
                 onClick={(event) => {
                   if (isModifiedClick(event)) return;
                   event.preventDefault();
-                  onNavigate(section.id);
+                  onNavigate(id);
                 }}
               >
-                <span className={styles.dot} aria-hidden="true" />
-                <span className={styles.railLabel}>{section.label}</span>
+                <span
+                  className={styles.dot}
+                  ref={active ? activeDotRef : undefined}
+                  aria-hidden="true"
+                />
+                <span className={styles.railLabel}>{label}</span>
               </a>
             </li>
           );

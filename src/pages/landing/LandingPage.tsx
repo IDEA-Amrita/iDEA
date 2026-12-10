@@ -8,6 +8,7 @@ import IconButton from "../../components/IconButton";
 import { sections, type SectionId } from "../../config/sections";
 import AboutSection from "../sections/about/AboutSection";
 import ContributeSection from "../sections/contribute/ContributeSection";
+import EventsSection from "../sections/events/EventsSection";
 import HomeSection from "../sections/home/HomeSection";
 import ProjectsSection from "../sections/projects/ProjectsSection";
 import TeamSection from "../sections/team/TeamSection";
@@ -24,6 +25,7 @@ const sectionComponents: Record<
   about: AboutSection,
   team: TeamSection,
   projects: ProjectsSection,
+  "events-preview": EventsSection,
   contribute: ContributeSection,
   faq: FaqSection,
 };

@@ -6,14 +6,19 @@ import { useReducedMotion } from "./hooks/useReducedMotion";
 import { ReactLenis, useLenis } from "lenis/react";
 
 const AlumniPage = lazy(() => import("./pages/alumni/AlumniPage"));
+const EventsPage = lazy(() => import("./pages/events/EventsPage"));
 
-function getRoute(): "landing" | "alumni" {
+type Route = "landing" | "alumni" | "events";
+
+function getRoute(): Route {
   if (typeof window === "undefined") return "landing";
   const path = window.location.pathname.toLowerCase();
   const hash = window.location.hash.toLowerCase();
+  if (path === "/events" || path === "/events/") return "events";
   if (path === "/alumni" || path.startsWith("/alumni/") || hash === "#alumni") {
     return "alumni";
   }
+  if (path === "/" && hash === "#events") return "events";
   return "landing";
 }
 
@@ -62,7 +67,7 @@ function LenisScrollTriggerSync({ enabled }: { enabled: boolean }) {
 
 export default function App() {
   const reduceMotion = useReducedMotion();
-  const [route, setRoute] = useState<"landing" | "alumni">(getRoute);
+  const [route, setRoute] = useState(getRoute);
 
   useEffect(() => {
     const handleLocationChange = () => {
@@ -106,6 +111,14 @@ export default function App() {
                 onBack={() => {
                   navigateToLanding("team");
                 }}
+                onNavigateHome={() => {
+                  navigateToLanding("home");
+                }}
+              />
+            </Suspense>
+          ) : route === "events" ? (
+            <Suspense fallback={null}>
+              <EventsPage
                 onNavigateHome={() => {
                   navigateToLanding("home");
                 }}

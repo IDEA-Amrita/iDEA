@@ -3,6 +3,7 @@ export const sections = Object.freeze([
   { id: "about", label: "About" },
   { id: "team", label: "Team" },
   { id: "projects", label: "Projects" },
+  { id: "events-preview", label: "Events" },
   { id: "contribute", label: "Contribute" },
   { id: "faq", label: "FAQ" },
 ] as const);

@@ -19,16 +19,21 @@ const socialIcons = {
   instagram: AiOutlineInstagram,
   github: AiFillGithub,
 };
+const exploreSections = sections.filter(({ id }) => id !== "events-preview");
 
 export interface FooterProps {
   contact?: ClubContact;
   onNavigate?: (section: SectionId) => void;
+  standalone?: boolean;
 }
 
 export default function Footer({
   contact = clubContact,
   onNavigate,
+  standalone = false,
 }: FooterProps) {
+  const sectionPath = standalone ? "/" : "";
+
   return (
     <footer className={styles.footer}>
       <section className={styles.callout} aria-labelledby="footer-callout">
@@ -43,7 +48,7 @@ export default function Footer({
           </h2>
         </div>
         <ButtonLink
-          href="#contribute"
+          href={`${sectionPath}#contribute`}
           variant="primary"
           onClick={(event) => {
             if (isModifiedClick(event)) return;
@@ -67,11 +72,11 @@ export default function Footer({
         <nav className={styles.explore} aria-label="Footer navigation">
           <p className={styles.heading}>{texts.footer.explore}</p>
           <ul className={styles.footerList}>
-            {sections.map((section) => (
+            {exploreSections.map((section) => (
               <li key={section.id}>
                 <a
                   className={styles.footerLink}
-                  href={`#${section.id}`}
+                  href={`${sectionPath}#${section.id}`}
                   onClick={(event) => {
                     if (isModifiedClick(event)) return;
                     if (onNavigate) {
@@ -84,6 +89,11 @@ export default function Footer({
                 </a>
               </li>
             ))}
+            <li>
+              <a className={styles.footerLink} href="/events">
+                Events
+              </a>
+            </li>
           </ul>
         </nav>
         <div className={styles.connect}>
