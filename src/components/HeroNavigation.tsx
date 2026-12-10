@@ -9,6 +9,7 @@ import styles from "./HeroNavigation.module.css";
 
 interface Props {
   onNavigate: (section: SectionId) => void;
+  onNavigateEvents?: (() => void) | undefined;
   stage?: "blank" | "wordmark" | "all";
   skipIntro?: boolean;
 }
@@ -19,6 +20,7 @@ const [kickerLead, kickerLocation] = texts.home.kicker.split(" · ");
 
 export default function HeroNavigation({
   onNavigate,
+  onNavigateEvents,
   stage = "all",
   skipIntro = false,
 }: Props) {
@@ -90,6 +92,19 @@ export default function HeroNavigation({
                 </li>
               );
             })}
+          <li style={{ "--btn-i": sections.length - 1 } as CSSProperties}>
+            <ButtonLink
+              href="/events"
+              variant="default"
+              onClick={(event) => {
+                if (!onNavigateEvents || isModifiedClick(event)) return;
+                event.preventDefault();
+                onNavigateEvents();
+              }}
+            >
+              Events
+            </ButtonLink>
+          </li>
         </ul>
       </nav>
     </div>

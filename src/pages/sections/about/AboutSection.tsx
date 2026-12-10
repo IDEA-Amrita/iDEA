@@ -1,10 +1,15 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { ButtonLink } from "../../../components/Button";
 import { PageShell, SectionShell } from "../../../components/Layout";
 import SectionTitle from "../../../components/SectionTitle";
 import texts from "../../../data/texts";
+import type { SectionNavigationProps } from "../../../types/navigation";
+import isModifiedClick from "../../../utils/isModifiedClick";
 import styles from "./AboutSection.module.css";
 
-export default function AboutSection() {
+export default function AboutSection({
+  onNavigateEvents,
+}: Partial<SectionNavigationProps> = {}) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const highlightsRef = useRef<HTMLUListElement>(null);
   const lineRef = useRef<HTMLSpanElement>(null);
@@ -84,6 +89,55 @@ export default function AboutSection() {
               </li>
             ))}
           </ul>
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: "0.625rem 1rem",
+              marginTop: "var(--space-5)",
+              maxWidth: "32rem",
+            }}
+          >
+            <ButtonLink
+              href="/events"
+              variant="primary"
+              onClick={(e) => {
+                if (!onNavigateEvents || isModifiedClick(e)) return;
+                e.preventDefault();
+                onNavigateEvents();
+              }}
+            >
+              <span>Explore Events</span>
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </ButtonLink>
+            <p
+              style={{
+                flex: "1 1 14rem",
+                margin: 0,
+                color: "var(--color-text-muted)",
+                fontSize: "var(--text-sm)",
+                lineHeight: "var(--leading-body)",
+              }}
+            >
+              See upcoming workshops, hackathons,
+              <br />
+              and past community sessions.
+            </p>
+          </div>
         </div>
         <div className={styles.imageWrapper} data-animate="about-image">
           <div className={styles.visualStage}>

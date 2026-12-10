@@ -23,11 +23,13 @@ const socialIcons = {
 export interface FooterProps {
   contact?: ClubContact;
   onNavigate?: (section: SectionId) => void;
+  onNavigateEvents?: (() => void) | undefined;
 }
 
 export default function Footer({
   contact = clubContact,
   onNavigate,
+  onNavigateEvents,
 }: FooterProps) {
   return (
     <footer className={styles.footer}>
@@ -84,6 +86,29 @@ export default function Footer({
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                className={styles.footerLink}
+                href="/events"
+                onClick={(event) => {
+                  if (isModifiedClick(event)) return;
+                  if (onNavigateEvents) {
+                    event.preventDefault();
+                    onNavigateEvents();
+                    return;
+                  }
+                  if (
+                    typeof window !== "undefined" &&
+                    window.location.pathname.toLowerCase() === "/events"
+                  ) {
+                    event.preventDefault();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }
+                }}
+              >
+                Events
+              </a>
+            </li>
           </ul>
         </nav>
         <div className={styles.connect}>
