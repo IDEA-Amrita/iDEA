@@ -8,7 +8,7 @@ import { ReactLenis, useLenis } from "lenis/react";
 const AlumniPage = lazy(() => import("./pages/alumni/AlumniPage"));
 const EventsPage = lazy(() => import("./pages/events/EventsPage"));
 
-type Route = "landing" | "alumni" | "events";
+type Route = "landing" | "alumni" | "events" | `/events/${string}`;
 
 function getRoute(): Route {
   if (typeof window === "undefined") return "landing";
@@ -21,6 +21,8 @@ function getRoute(): Route {
   ) {
     return "events";
   }
+  if (path.startsWith("/events/"))
+    return `/events/${path.slice(8).replace(/\/$/, "")}`;
   if (path === "/alumni" || path.startsWith("/alumni/") || hash === "#alumni") {
     return "alumni";
   }
@@ -121,8 +123,11 @@ export default function App() {
             />
           ) : (
             <Suspense fallback={null}>
-              {route === "events" ? (
-                <EventsPage onNavigate={navigateToLanding} />
+              {route !== "alumni" ? (
+                <EventsPage
+                  slug={route === "events" ? undefined : route.slice(8)}
+                  onNavigate={navigateToLanding}
+                />
               ) : (
                 <AlumniPage
                   onBack={() => {

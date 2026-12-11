@@ -34,7 +34,7 @@ describe("EventsPage", () => {
       expect(card).toHaveAttribute("id", event.slug);
       expect(listing.getByRole("link", { name: event.title })).toHaveAttribute(
         "href",
-        `/events#${event.slug}`,
+        `/events/${event.slug}`,
       );
       expect(listing.getByText(event.description)).toBeVisible();
       expect(listing.getByText(event.category)).toBeVisible();
@@ -85,6 +85,18 @@ describe("EventsPage", () => {
     expect(screen.queryByText("Sample event")).not.toBeInTheDocument();
   });
 
+  it("uses the same date, category and status on the listing and detail page", () => {
+    const { rerender } = renderWithProviders(
+      <EventsPage events={[archivedEvent]} />,
+    );
+    for (const slug of [undefined, archivedEvent.slug]) {
+      rerender(<EventsPage events={[archivedEvent]} slug={slug} />);
+      expect(screen.getByRole("time")).toHaveTextContent("12 December 2026");
+      expect(screen.getByText("Workshop")).toBeVisible();
+      expect(screen.getByText("Past event")).toBeVisible();
+    }
+  });
+
   it("leaves the archive accessible when nothing is scheduled", () => {
     const { rerender } = renderWithProviders(
       <EventsPage events={[archivedEvent]} />,
@@ -107,6 +119,20 @@ describe("EventsPage", () => {
     expect(
       screen.queryByRole("link", { name: "Past events" }),
     ).not.toBeInTheDocument();
+  });
+
+  it.each(eventsData)("opens a dedicated story for $title", (event) => {
+    renderWithProviders(<EventsPage slug={event.slug} />);
+    expect(
+      screen.getByRole("heading", { level: 1, name: event.title }),
+    ).toBeVisible();
+    expect(screen.getByText(event.overview!)).toBeVisible();
+    expect(
+      screen.getByRole("img", { name: event.illustration!.alt }),
+    ).toHaveAttribute("src", event.illustration!.src);
+    expect(
+      screen.getByRole("link", { name: "Back to events" }),
+    ).toHaveAttribute("href", `/events#${event.slug}`);
   });
 
   it("focuses a shared event when the lazy-loaded page mounts", () => {

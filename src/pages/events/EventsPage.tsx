@@ -7,14 +7,67 @@ import isModifiedClick from "../../utils/isModifiedClick";
 import frame from "../StandalonePage.module.css";
 import styles from "./EventsPage.module.css";
 
-const monthYear = new Intl.DateTimeFormat("en-IN", {
-  month: "short",
-  year: "numeric",
+const eventDate = new Intl.DateTimeFormat("en-IN", {
+  dateStyle: "long",
   timeZone: "UTC",
 });
 
+function EventActions({ event }: { event: ClubEvent }) {
+  return (
+    <div className={styles.actions}>
+      {event.status === "upcoming" && event.registrationUrl && (
+        <ButtonLink
+          href={event.registrationUrl}
+          variant="primary"
+          aria-label={`Register for ${event.title}`}
+        >
+          Register
+        </ButtonLink>
+      )}
+      {event.status === "past" && event.recapUrl && (
+        <ButtonLink
+          href={event.recapUrl}
+          aria-label={`Read recap for ${event.title}`}
+        >
+          Read recap
+        </ButtonLink>
+      )}
+      {event.status === "past" && event.slidesUrl && (
+        <ButtonLink
+          href={event.slidesUrl}
+          aria-label={`View slides for ${event.title}`}
+        >
+          View slides
+        </ButtonLink>
+      )}
+    </div>
+  );
+}
+
+function EventDateline({ event }: { event: ClubEvent }) {
+  return (
+    <div className={styles.dateline}>
+      <time dateTime={event.date}>
+        {eventDate.format(new Date(event.date))}
+      </time>
+      {event.isSample && <span className={styles.sample}>Sample event</span>}
+    </div>
+  );
+}
+
+function EventTags({ event }: { event: ClubEvent }) {
+  return (
+    <p className={styles.category}>
+      <span>{event.category}</span>
+      <span aria-hidden="true">·</span>
+      <span>
+        {event.status === "upcoming" ? "Upcoming event" : "Past event"}
+      </span>
+    </p>
+  );
+}
+
 function EventCard({ event }: { event: ClubEvent }) {
-  const date = new Date(event.date);
   return (
     <article
       id={event.slug}
@@ -22,12 +75,7 @@ function EventCard({ event }: { event: ClubEvent }) {
       tabIndex={-1}
       className={styles.card}
     >
-      <div className={styles.dateline}>
-        <time dateTime={event.date}>
-          <strong>{date.getUTCDate()}</strong> {monthYear.format(date)}
-        </time>
-        {event.isSample && <span className={styles.sample}>Sample event</span>}
-      </div>
+      <EventDateline event={event} />
       {event.poster && (
         <img
           className={styles.poster}
@@ -37,39 +85,13 @@ function EventCard({ event }: { event: ClubEvent }) {
         />
       )}
       <div className={styles.details}>
-        <p className={styles.category}>{event.category}</p>
+        <EventTags event={event} />
         <h3 className={styles.eventTitle} id={`${event.slug}-title`}>
-          <a href={`/events#${event.slug}`}>{event.title}</a>
+          <a href={`/events/${event.slug}`}>{event.title}</a>
         </h3>
         <p className={styles.venue}>{event.venue}</p>
         <p className={styles.description}>{event.description}</p>
-        <div className={styles.actions}>
-          {event.status === "upcoming" && event.registrationUrl && (
-            <ButtonLink
-              href={event.registrationUrl}
-              variant="primary"
-              aria-label={`Register for ${event.title}`}
-            >
-              Register
-            </ButtonLink>
-          )}
-          {event.status === "past" && event.recapUrl && (
-            <ButtonLink
-              href={event.recapUrl}
-              aria-label={`Read recap for ${event.title}`}
-            >
-              Read recap
-            </ButtonLink>
-          )}
-          {event.status === "past" && event.slidesUrl && (
-            <ButtonLink
-              href={event.slidesUrl}
-              aria-label={`View slides for ${event.title}`}
-            >
-              View slides
-            </ButtonLink>
-          )}
-        </div>
+        <EventActions event={event} />
       </div>
     </article>
   );
@@ -112,15 +134,43 @@ function EventSection({
   );
 }
 
+function EventStory({ event }: { event: ClubEvent }) {
+  return (
+    <article className={styles.story}>
+      <EventDateline event={event} />
+      <EventTags event={event} />
+      <h1>{event.title}</h1>
+      <p className={styles.venue}>{event.venue}</p>
+      <p>{event.description}</p>
+      {event.illustration && (
+        <figure>
+          <img
+            src={event.illustration.src}
+            alt={event.illustration.alt}
+            width={1120}
+            height={520}
+          />
+          <figcaption>{event.illustration.caption}</figcaption>
+        </figure>
+      )}
+      {event.overview && <p>{event.overview}</p>}
+      <EventActions event={event} />
+    </article>
+  );
+}
+
 interface EventsPageProps {
+  slug?: string | undefined;
   events?: readonly ClubEvent[];
   onNavigate?: FooterProps["onNavigate"];
 }
 
 export default function EventsPage({
+  slug,
   events = eventsData,
   onNavigate,
 }: EventsPageProps) {
+  const selected = events.find((event) => event.slug === slug);
   const upcoming = events
     .filter((event) => event.status === "upcoming")
     .sort((a, b) => a.date.localeCompare(b.date));
@@ -137,6 +187,14 @@ export default function EventsPage({
     }
   }, []);
 
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = `${selected?.title ?? (slug ? "Event not found" : "Events")} | iDEA`;
+    return () => {
+      document.title = previousTitle;
+    };
+  }, [selected, slug]);
+
   function handleHome(event: MouseEvent<HTMLAnchorElement>) {
     if (!onNavigate || isModifiedClick(event)) return;
     event.preventDefault();
@@ -147,8 +205,19 @@ export default function EventsPage({
     <>
       <main className={frame.page}>
         <header className={frame.topBar}>
-          <a className={frame.backButton} href="/#home" onClick={handleHome}>
-            <span aria-hidden="true">←</span> Back to home
+          <a
+            className={frame.backButton}
+            href={
+              slug
+                ? selected
+                  ? `/events#${selected.slug}`
+                  : "/events"
+                : "/#home"
+            }
+            onClick={slug ? undefined : handleHome}
+          >
+            <span aria-hidden="true">←</span>{" "}
+            {slug ? "Back to events" : "Back to home"}
           </a>
           <a className={frame.brandLink} href="/#home" onClick={handleHome}>
             iDEA
@@ -156,16 +225,26 @@ export default function EventsPage({
           <ThemeToggle standalone />
         </header>
         <div className={styles.content}>
-          <div className={styles.heading}>
-            <h1>Events</h1>
-            {past.length > 0 && (
-              <a href="/events#past-events" className={styles.jump}>
-                Past events <span aria-hidden="true">↓</span>
-              </a>
-            )}
-          </div>
-          <EventSection status="upcoming" events={upcoming} />
-          <EventSection status="past" events={past} />
+          {slug ? (
+            selected ? (
+              <EventStory event={selected} />
+            ) : (
+              <h1>Event not found</h1>
+            )
+          ) : (
+            <>
+              <div className={styles.heading}>
+                <h1>Events</h1>
+                {past.length > 0 && (
+                  <a href="/events#past-events" className={styles.jump}>
+                    Past events <span aria-hidden="true">↓</span>
+                  </a>
+                )}
+              </div>
+              <EventSection status="upcoming" events={upcoming} />
+              <EventSection status="past" events={past} />
+            </>
+          )}
         </div>
       </main>
       <Footer onNavigate={onNavigate} />

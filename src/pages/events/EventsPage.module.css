@@ -14,7 +14,12 @@
     flex-wrap: wrap;
   }
 
+  .story h1,
   .heading h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+    letter-spacing: -0.025em;
     font-size: var(--text-heading);
     line-height: var(--leading-tight);
   }
@@ -49,6 +54,7 @@
   }
 
   .card {
+    position: relative;
     height: 100%;
     overflow: hidden;
     border: var(--border-thin) solid var(--color-border);
@@ -73,16 +79,9 @@
   }
 
   .dateline time {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-2);
-    font-size: var(--text-sm);
+    font-size: var(--text-body);
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
-  }
-
-  .dateline strong {
-    font-size: var(--text-heading-sm);
-    line-height: var(--leading-tight);
   }
 
   .sample {
@@ -112,16 +111,33 @@
   }
 
   .category {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
     color: var(--color-action-hover);
     font-weight: 600;
   }
 
   .eventTitle {
+    font-family: var(--font-serif);
     margin: var(--space-1) 0;
-    font-size: var(--text-heading-sm);
+    font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.8rem);
     line-height: 1.2;
   }
 
+  .eventTitle a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .actions a {
+    position: relative;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  .card:focus-within {
+    outline: 2px solid var(--color-action-hover);
+  }
   .eventTitle a {
     text-decoration: none;
   }
@@ -143,6 +159,32 @@
     outline-color: var(--color-action-hover);
   }
 
+  .story {
+    max-width: var(--content-reading);
+    margin-inline: auto;
+    font-size: var(--text-body);
+    line-height: 1.65;
+  }
+  .story > * + * {
+    margin-top: var(--space-4);
+  }
+  .story figure {
+    margin: var(--space-5) 0;
+  }
+  .story img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+  .story h1,
+  .story .venue,
+  .story figcaption {
+    margin-top: var(--space-2);
+  }
+  .story figcaption {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
   @media (max-width: 40rem) {
     .heading {
       flex-direction: column;
