@@ -87,7 +87,8 @@ export const teamGroups = [
   },
   {
     id: "administration",
-    label: "SECRETARY, JOINT SECRETARY, TREASURER & MULTIMEDIA HEAD, LOGISTICS",
+    label:
+      "SECRETARY, JOINT SECRETARY, TREASURER & MULTIMEDIA HEAD, LOGISTICS HEAD",
     columns: 3,
     members: [
       {
