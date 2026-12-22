@@ -87,7 +87,8 @@ export const teamGroups = [
   },
   {
     id: "administration",
-    label: "SECRETARY, JOINT SECRETARY, TREASURER & MULTIMEDIA HEAD",
+    label:
+      "SECRETARY, JOINT SECRETARY, TREASURER & MULTIMEDIA HEAD, LOGISTICS HEAD",
     columns: 3,
     members: [
       {
@@ -124,6 +125,15 @@ export const teamGroups = [
         name: "Hrithik",
         designation: "Multimedia Head",
         photo: "/team/2026-27/Hrithik-MultimediaHead.webp",
+      },
+      {
+        id: "logistics-1",
+        status: "filled",
+        name: "Bhargava Sri Sai M. K",
+        designation: "Logistics Head",
+        photo: "/team/2026-27/Bhargav-LogisticsHead.webp",
+        linkedin: "https://www.linkedin.com/in/bhargava7",
+        github: "https://github.com/Bhargi777",
       },
     ],
   },

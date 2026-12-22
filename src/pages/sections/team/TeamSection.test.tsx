@@ -17,7 +17,10 @@ describe("Team", () => {
       ["PRESIDENT", 1],
       ["VICE PRESIDENTS", 2],
       ["TECH LEAD, R&D HEAD & WEBMASTERS", 4],
-      ["SECRETARY, JOINT SECRETARY, TREASURER & MULTIMEDIA HEAD", 4],
+      [
+        "SECRETARY, JOINT SECRETARY, TREASURER & MULTIMEDIA HEAD, LOGISTICS HEAD",
+        5,
+      ],
     ]);
     expect(container.querySelector("img")).toHaveAttribute(
       "src",
