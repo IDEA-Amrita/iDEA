@@ -7,7 +7,12 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
-const productionFiles = ["src/**/*.{ts,tsx}", "vite.config.ts"];
+const productionFiles = [
+  "src/**/*.{ts,tsx}",
+  "db/**/*.ts",
+  "vite.config.ts",
+  "drizzle.config.ts",
+];
 const testFiles = ["src/**/*.test.{ts,tsx}", "src/test/**/*.{ts,tsx}"];
 
 export default tseslint.config(

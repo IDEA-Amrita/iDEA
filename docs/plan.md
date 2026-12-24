@@ -58,7 +58,7 @@ Each member owns their modules end to end: migrations, RLS, functions, interface
 ### Shivaditya — Public Forms, Events & Database Setup
 
 - **Scope:** Supabase CLI and Drizzle setup, shared form rules module (logic and field validation), form renderer, saved progress, responses table, submission function, Turnstile and rate limits, `/forms`, events table, administration and public pages, event registration, edge redirects, link previews.
-- **Paths:** `src/features/forms/renderer/*`, `src/features/forms/public/*`, `src/features/forms/shared/logic.ts`, `src/features/events/*`, `drizzle.config.ts`, `supabase/config.toml`, `supabase/functions/submit-form/*`, `functions/go/*`, `functions/events/*`, `functions/forms/*`
+- **Paths:** `src/features/forms/renderer/*`, `src/features/forms/public/*`, `src/features/forms/shared/logic.ts`, `src/features/events/*`, `drizzle.config.ts`, `supabase/config.jsonc`, `supabase/functions/submit-form/*`, `functions/go/*`, `functions/events/*`, `functions/forms/*`
 - **Handoffs:** database setup (Week 1, Day 1, all); logic rule format (Week 1, Nithin); responses table and submission function (Week 2, Navikesh); events table and pages (Week 3, Hariharasudhan).
 
 ### Navikesh — Storage & Responses CRM
