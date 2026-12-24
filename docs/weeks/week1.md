@@ -33,7 +33,7 @@
 
 | Day | Task                                                                                                                                       | Files                                                                           |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| 1   | Supabase CLI and Drizzle setup: pinned versions, schema folder, migrations generated and applied to a local database, setup steps recorded | `supabase/config.toml`, `drizzle.config.ts`, `db/schema/*`, `docs/database.md`  |
+| 1   | Supabase CLI and Drizzle setup: pinned versions, schema folder, migrations generated and applied to a local database, setup steps recorded | `supabase/config.jsonc`, `drizzle.config.ts`, `db/schema/*`, `docs/database.md` |
 | 2   | Logic rule format: conditions, operators, AND/OR groups, actions                                                                           | `src/features/forms/shared/logic.ts`                                            |
 | 3   | Form contract and submission/upload contract merged, including server-side submission checks                                               | `docs/contracts/submission.md`                                                  |
 | 4   | Logic evaluation engine; unit tests per operator, nested group, hidden required field and branch                                           | `src/features/forms/shared/logic.ts`, `src/features/forms/shared/logic.test.ts` |
