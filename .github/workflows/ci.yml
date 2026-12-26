@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - platform
+      - main
+  pull_request:
+    branches:
+      - platform
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: App Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run formatting, lint, typecheck, tests, and bundle checks
+        run: npm run check
+
+  database:
+    name: Database Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Start local Supabase database
+        run: npx supabase start -x studio,mailpit,imgproxy,edge-runtime,logflare,vector,realtime,supavisor
+
+      - name: Rebuild database from migrations
+        run: npm run db:reset
+
+      - name: Run database tests
+        run: |
+          if find supabase/tests -type f -name '*.sql' 2>/dev/null | grep -q .; then
+            npm run db:test
+          else
+            echo "No SQL tests found under supabase/tests yet; skipping db:test."
+          fi
+
+      - name: Run Drizzle, lint, and advisor checks
+        run: npm run db:check
+
+      - name: Stop local Supabase
+        if: always()
+        run: npx supabase stop --no-backup
