@@ -1,1 +1,27 @@
-{"version":"7","dialect":"postgresql","entries":[]}
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798295188800,
+      "tag": "20261226142628_is_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798295230995,
+      "tag": "20261226142710_create_admin_core_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798295247771,
+      "tag": "20261226142727_admin_core_grants_and_triggers",
+      "breakpoints": true
+    }
+  ]
+}
