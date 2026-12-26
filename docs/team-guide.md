@@ -9,6 +9,7 @@
 | **Live site**     | [idea-club.pages.dev](https://idea-club.pages.dev)      |
 | **Delivery plan** | [plan.md](./plan.md)                                    |
 | **Architecture**  | [architecture.md](./architecture.md)                    |
+| **Specification** | [specification.md](./specification.md)                  |
 
 ---
 
@@ -58,7 +59,7 @@ Use `fix/<module>-<change>` for bug fixes.
 
 ## 4. First-Time Setup
 
-**Requirements:** Git, Node.js 22 (22.22.2 or later), npm 10 or later, Docker, and the Supabase CLI version pinned for the project.
+**Requirements:** Git, Node.js 22 (22.22.2 or later), npm 10 or later, and Docker. `npm ci` installs the correct Supabase CLI version. Database setup is in [database.md](./database.md).
 
 `platform` is created from `main` before Week 1. Wait for confirmation that it is ready, then make a fresh clone. Do not reuse an older clone or a fork.
 

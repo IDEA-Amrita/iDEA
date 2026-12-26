@@ -9,11 +9,11 @@
 
 ## Prerequisites
 
-- Node (`.nvmrc`), npm, Docker, Supabase CLI (version pinned for the team)
+- Node (`.nvmrc`), npm and Docker; the Supabase CLI is installed by `npm ci`
 - Access to `IDEA-Amrita/iDEA`; `platform` created from the current `main`
 - Supabase development project, B2 account, access to the existing Cloudflare Pages project and Turnstile, read-only GitHub token owned by the club account
 - Cloudflare Web Analytics enabled on the live site
-- Specification sections: Nithin §3 · Shivaditya §3, §7 · Navikesh §4–6 · Hariharasudhan §14–18 · Meera §8, §13
+- [Specification](../specification.md) sections: Nithin §3 · Shivaditya §3, §7 · Navikesh §4–6 · Hariharasudhan §14–18 · Meera §6.5, §8, §13
 
 ---
 
