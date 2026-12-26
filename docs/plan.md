@@ -5,7 +5,7 @@
 |                   |                                                                                                         |
 | ----------------- | ------------------------------------------------------------------------------------------------------- |
 | **Status**        | Draft                                                                                                   |
-| **Specification** | iDEA Website — Technical Specification                                                                  |
+| **Specification** | [specification.md](./specification.md)                                                                  |
 | **Architecture**  | [architecture.md](./architecture.md)                                                                    |
 | **Team guide**    | [team-guide.md](./team-guide.md)                                                                        |
 | **Repository**    | [IDEA-Amrita/iDEA](https://github.com/IDEA-Amrita/iDEA)                                                 |
@@ -24,7 +24,7 @@
 | **Admin CRM**   | Forms, responses, statuses, notes, tags, bulk actions, CSV and ZIP exports, file manager, events, team and alumni, projects, short links, content modules, analytics, audit log, settings, dashboard; one admin role with equal access                                                                                                                          |
 | **Platform**    | Admin authentication, RLS on all tables, B2 attachment storage with retention and quota, Supabase Storage for public pictures, scheduled jobs, backups, keep-alive                                                                                                                                                                                              |
 
-**Deferred:** registration QR passes and QR check-in (specification §7.4–7.5).
+**Deferred:** registration QR passes and QR check-in ([specification](./specification.md) §7.4–7.5).
 
 **Out of scope:** public accounts, email automation, live updates (Supabase Realtime), dedicated backend server.
 
@@ -35,7 +35,7 @@ Starts after launch.
 | Item             | Scope                                                                                                                                                                     | Owner                                 |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
 | **Interviews**   | Interview slots booked by shortlisted applicants through a shared link, without double booking; interviewer scores on common criteria; applicants sorted by average score | Shivaditya (slots), Navikesh (scores) |
-| **Certificates** | Integration with the separately developed certificate product; public verification at `/verify` (specification §12), if not covered by that product                       | Meera                                 |
+| **Certificates** | Integration with the separately developed certificate product; public verification at `/verify` ([specification](./specification.md) §12), if not covered by that product | Meera                                 |
 
 ### Required Before Week 1
 
