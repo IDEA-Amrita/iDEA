@@ -22,6 +22,20 @@
       "when": 1798295247771,
       "tag": "20261226142727_admin_core_grants_and_triggers",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798379818734,
+      "tag": "20261227135658_create_forms_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798379819299,
+      "tag": "20261227135659_forms_grants_and_triggers",
+      "breakpoints": true
     }
   ]
 }
