@@ -1,3 +1,5 @@
+import type { LogicRule } from "./logic";
+
 /**
  * Shared Form Contract (Nithin & Shivaditya).
  *
@@ -143,10 +145,12 @@ export const DEFAULT_FORM_SETTINGS: Omit<FormSettings, "slug"> = {
 // ---------------------------------------------------------------------------
 
 export interface FieldOption {
+  /**
+   * Stable option ID stored in answers and referenced by logic rules so labels
+   * can be edited safely. Must never start with `other:`.
+   */
   readonly id: string;
   readonly label: string;
-  /** Stable answer value stored in responses even if the label is edited. */
-  readonly value: string;
   readonly order: number;
 }
 
@@ -396,25 +400,23 @@ export type FieldAnswerValue =
 /** Map of question item ID -> submitted or in-progress answer value. */
 export type FormAnswers = Readonly<Record<string, FieldAnswerValue>>;
 
-/** Custom CRM review status configured per form (e.g. "Pending", "Shortlisted"). */
+/** Custom CRM review status configured per form (e.g. "Submitted", "Shortlisted"). */
 export interface ResponseStatusDefinition {
   readonly id: string;
-  readonly name: string;
+  readonly label: string;
   readonly color: string;
   readonly order: number;
   readonly isDefault: boolean;
 }
 
 /**
- * Structural placeholder for conditional logic rules so `types.ts` stays a
- * cycle-free leaf module. The concrete rule union lives in `logic.ts` and can
- * be passed as the `TLogicRule` type parameter on form definitions.
+ * Admin draft logic rule extending Shivaditya's declarative `LogicRule` with
+ * ordering (`order`) and a draft-level `enabled` toggle. Only enabled rules
+ * (stripped to plain `LogicRule`) are copied into published snapshots.
  */
-export interface FormLogicRuleRecord {
-  readonly id: string;
+export interface DraftLogicRule extends LogicRule {
   readonly order: number;
   readonly enabled: boolean;
-  readonly definition: Readonly<Record<string, unknown>>;
 }
 
 // ---------------------------------------------------------------------------
@@ -422,7 +424,7 @@ export interface FormLogicRuleRecord {
 // ---------------------------------------------------------------------------
 
 /** Full admin-facing form draft definition returned by `get_form_definition`. */
-export interface FormDefinition<TLogicRule = FormLogicRuleRecord> {
+export interface FormDefinition<TLogicRule = DraftLogicRule> {
   readonly id: string;
   readonly title: string;
   readonly description: string | null;
@@ -443,8 +445,11 @@ export interface FormDefinition<TLogicRule = FormLogicRuleRecord> {
  * Public-facing published form snapshot returned by `get_public_form_definition`.
  * Intentionally excludes admin-only metadata (`revision`, unpublished draft
  * edits, `responseStatuses`, internal retention/upload defaults).
+ * Live lifecycle fields (`slug`, `status`, `opensAt`, `closesAt`, `capacity`)
+ * reflect the current `forms` row; content (`title`, `description`, `items`,
+ * `logicRules`, messages) comes from the frozen `form_versions` snapshot.
  */
-export interface PublicFormDefinition<TLogicRule = FormLogicRuleRecord> {
+export interface PublicFormDefinition<TLogicRule = LogicRule> {
   readonly id: string;
   readonly slug: string;
   readonly title: string;
@@ -454,6 +459,7 @@ export interface PublicFormDefinition<TLogicRule = FormLogicRuleRecord> {
   readonly status: Exclude<FormStatus, "draft">;
   readonly opensAt: string | null;
   readonly closesAt: string | null;
+  readonly capacity: number | null;
   readonly allowMultipleResponses: boolean;
   readonly successMessage: string;
   readonly redirectUrl: string | null;
@@ -464,7 +470,7 @@ export interface PublicFormDefinition<TLogicRule = FormLogicRuleRecord> {
 }
 
 /** Payload sent by the builder to `save_form_definition`. */
-export interface SaveFormDefinitionInput<TLogicRule = FormLogicRuleRecord> {
+export interface SaveFormDefinitionInput<TLogicRule = DraftLogicRule> {
   readonly formId: string;
   readonly expectedRevision: number;
   readonly title: string;
@@ -495,7 +501,7 @@ export interface PublishFormResult {
 }
 
 /** Reusable template definition stored in the templates table. */
-export interface FormTemplateDefinition<TLogicRule = FormLogicRuleRecord> {
+export interface FormTemplateDefinition<TLogicRule = DraftLogicRule> {
   readonly title: string;
   readonly description: string | null;
   readonly settings: Omit<FormSettings, "slug" | "status">;
@@ -504,7 +510,7 @@ export interface FormTemplateDefinition<TLogicRule = FormLogicRuleRecord> {
   readonly responseStatuses: readonly ResponseStatusDefinition[];
 }
 
-export interface FormTemplate<TLogicRule = FormLogicRuleRecord> {
+export interface FormTemplate<TLogicRule = DraftLogicRule> {
   readonly id: string;
   readonly name: string;
   readonly description: string | null;

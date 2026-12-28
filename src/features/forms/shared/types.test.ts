@@ -50,7 +50,7 @@ describe("shared form types contract", () => {
       label: "Special Interest Group",
       required: true,
       excludeFromSavedProgress: false,
-      options: [{ id: "o1", label: "Web", value: "web", order: 0 }],
+      options: [{ id: "o1", label: "Web", order: 0 }],
       config: {},
     };
     const pageBreak: FormItem = {
