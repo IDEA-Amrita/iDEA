@@ -101,6 +101,24 @@ export default tseslint.config(
     },
   },
   {
+    files: ["src/features/forms/shared/**/*.ts"],
+    ignores: ["**/*.test.ts", "**/*.type-test.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "^\\.{1,2}/.*(?<!\\.ts)$",
+              message:
+                "Edge Functions use these files, so imports need the .ts extension.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ["src/{config,data,types}/**/*.ts"],
     rules: {
       "no-restricted-imports": [
