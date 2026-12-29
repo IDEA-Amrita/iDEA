@@ -1,0 +1,44 @@
+@layer components {
+  .form {
+    width: 100%;
+    max-width: var(--content-reading);
+    margin-inline: auto;
+  }
+
+  .header {
+    display: grid;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+
+  .title {
+    font-size: var(--text-heading);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: var(--leading-tight);
+    overflow-wrap: anywhere;
+  }
+
+  .description {
+    font-size: var(--text-body);
+    color: var(--color-text-secondary);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .questions {
+    display: grid;
+    gap: var(--space-6);
+    padding: clamp(var(--space-5), 5vw, var(--space-7));
+    background: var(--color-surface-card);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-soft);
+  }
+
+  @media (max-width: 40rem) {
+    .questions {
+      padding: var(--space-5) var(--space-4);
+    }
+  }
+}
