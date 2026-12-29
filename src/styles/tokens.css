@@ -76,6 +76,7 @@
     --color-success: #c6ff3d;
     --color-success-hover: #a8e62e;
     --color-success-text: #0e0e0e;
+    --color-error: #b3261e;
     --color-focus: #c6ff3d;
     --color-shadow: #0e0e0e;
     --color-grid: #0e0e0e0f;
@@ -113,6 +114,7 @@
     --color-success: #c6ff3d;
     --color-success-hover: #a8e62e;
     --color-success-text: #181816;
+    --color-error: #ff9a8f;
     --color-focus: #c6ff3d;
     --color-shadow: #ffffff;
     --color-grid: #f4f2ed0d;
