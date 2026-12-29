@@ -3,6 +3,7 @@ import { PageShell, SectionShell } from "../../../components/Layout";
 import SectionTitle from "../../../components/SectionTitle";
 import texts from "../../../data/texts";
 import styles from "./AboutSection.module.css";
+import AnnouncementBanner from "../../../features/announcements/AnnouncementBanner";
 
 export default function AboutSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -104,7 +105,9 @@ export default function AboutSection() {
             </div>
           </div>
         </div>
-
+        <div className={styles.announcements}>
+          <AnnouncementBanner />
+        </div>
         {connectorPath && (
           <svg
             className={styles.dynamicConnector}
