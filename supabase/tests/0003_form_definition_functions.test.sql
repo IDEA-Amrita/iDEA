@@ -1,6 +1,6 @@
 begin;
 
-select plan(50);
+select plan(57);
 
 -- ---------------------------------------------------------------------------
 -- 1. Function execute privilege baseline
@@ -398,7 +398,7 @@ select is(
 );
 
 -- ---------------------------------------------------------------------------
--- 7. Unpublished edits stay private; slug rename preserves old URL; v1 pinned
+-- 7. Unpublished edits (including capacity, slug, status) stay private until publish
 -- ---------------------------------------------------------------------------
 reset role;
 set local role authenticated;
@@ -417,13 +417,13 @@ select is(
         "title": "Recruitment 2027 (Updated Draft)",
         "settings": {
           "slug": "recruitment-2027-renamed",
-          "capacity": 75
+          "capacity": 5
         }
       }'::jsonb
     ) ->> 'ok'
   )::boolean,
   true,
-  'admin can save unpublished draft changes and rename slug'
+  'admin can save unpublished draft changes, capacity, and slug rename'
 );
 
 select is(
@@ -432,25 +432,31 @@ select is(
   'saving after publish sets has_unpublished_changes to true'
 );
 
+select is(
+  (public.get_form_definition('30000000-0000-0000-0000-000000000001') #>> '{settings,capacity}')::integer,
+  5,
+  'admin get_form_definition reflects unsaved-to-live draft capacity = 5'
+);
+
 select ok(
-  exists (
+  not exists (
     select 1
     from public.form_previous_slugs
     where slug = 'recruitment-2027'
       and form_id = '30000000-0000-0000-0000-000000000001'
   ),
-  'renaming a slug records the old slug in form_previous_slugs'
+  'renaming a slug in draft does not touch form_previous_slugs before publish'
 );
 
--- Verify as anon that old slug resolves, live capacity applies, draft title stays hidden
+-- Verify as anon that NOTHING changed live before Publish (capacity stays 50, slug stays recruitment-2027)
 reset role;
 set local role anon;
 select set_config('request.jwt.claims', '{}', true);
 
 select is(
   public.get_public_form_definition('recruitment-2027') ->> 'slug',
-  'recruitment-2027-renamed',
-  'old slug resolves via form_previous_slugs and returns canonical slug'
+  'recruitment-2027',
+  'live slug stays unchanged before publish'
 );
 
 select is(
@@ -461,11 +467,17 @@ select is(
 
 select is(
   (public.get_public_form_definition('recruitment-2027') ->> 'capacity')::integer,
-  75,
-  'live capacity updates reflect immediately on public form definition'
+  50,
+  'live capacity stays 50 before publish even after autosaving capacity = 5'
 );
 
--- Publish version 2 and verify both latest (v2) and pinned (v1) work
+select is(
+  public.get_public_form_definition('recruitment-2027-renamed'),
+  null,
+  'unpublished renamed slug is not reachable publicly before publish'
+);
+
+-- Publish version 2 and verify slug redirect, live capacity, latest (v2), and pinned (v1)
 reset role;
 set local role authenticated;
 select set_config(
@@ -477,12 +489,34 @@ select set_config(
 select is(
   (public.publish_form('30000000-0000-0000-0000-000000000001') ->> 'version')::integer,
   2,
-  'second publish_form creates version 2'
+  'second publish_form creates version 2 and promotes draft settings live'
+);
+
+select ok(
+  exists (
+    select 1
+    from public.form_previous_slugs
+    where slug = 'recruitment-2027'
+      and form_id = '30000000-0000-0000-0000-000000000001'
+  ),
+  'publishing a renamed slug records the old slug in form_previous_slugs'
 );
 
 reset role;
 set local role anon;
 select set_config('request.jwt.claims', '{}', true);
+
+select is(
+  public.get_public_form_definition('recruitment-2027') ->> 'slug',
+  'recruitment-2027-renamed',
+  'old slug resolves via form_previous_slugs after publish and returns canonical slug'
+);
+
+select is(
+  (public.get_public_form_definition('recruitment-2027-renamed') ->> 'capacity')::integer,
+  5,
+  'capacity = 5 goes live only after publish_form'
+);
 
 select is(
   public.get_public_form_definition('recruitment-2027-renamed') ->> 'title',
@@ -503,7 +537,7 @@ select is(
 );
 
 -- ---------------------------------------------------------------------------
--- 8. Unlisted visibility + form closure audit + immediate live status
+-- 8. Unlisted visibility (promoted on publish) + explicit close_form audit
 -- ---------------------------------------------------------------------------
 reset role;
 set local role authenticated;
@@ -519,15 +553,27 @@ select is(
       '30000000-0000-0000-0000-000000000001',
       5,
       '{
+        "title": "Unpublished Draft Title After Close",
         "settings": {
-          "visibility": "unlisted",
-          "status": "closed"
+          "visibility": "unlisted"
         }
       }'::jsonb
     ) ->> 'ok'
   )::boolean,
   true,
-  'admin can mark form unlisted and closed via save_form_definition'
+  'admin can save unlisted visibility and a draft title edit'
+);
+
+select is(
+  (public.publish_form('30000000-0000-0000-0000-000000000001') ->> 'ok')::boolean,
+  true,
+  'publishing promotes unlisted visibility live'
+);
+
+select is(
+  (public.close_form('30000000-0000-0000-0000-000000000001') ->> 'status'),
+  'closed',
+  'close_form closes the form immediately'
 );
 
 select is(

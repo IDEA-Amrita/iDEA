@@ -3,6 +3,7 @@ import type {
   FormDefinition,
   FormItem,
   PublicFormDefinition,
+  PublishFormResult,
   SaveFormDefinitionResult,
 } from "./types";
 
@@ -92,10 +93,14 @@ export const invalidPublicDraftStatus: PublicFormDefinition["status"] = "draft";
 
 export function verifyNarrowing(
   result: SaveFormDefinitionResult,
+  publishResult: PublishFormResult,
   definition: FormDefinition,
 ): number {
+  const publishCount = publishResult.ok
+    ? publishResult.version
+    : publishResult.issues.length;
   if (!result.ok) {
-    return result.currentRevision;
+    return result.currentRevision + publishCount;
   }
-  return result.revision + definition.revision;
+  return result.revision + definition.revision + publishCount;
 }

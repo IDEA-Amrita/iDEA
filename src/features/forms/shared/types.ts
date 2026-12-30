@@ -493,11 +493,63 @@ export type SaveFormDefinitionResult =
       readonly currentRevision: number;
     };
 
-export interface PublishFormResult {
+export type PublishFormIssueCode =
+  | "EMPTY_TITLE"
+  | "INVALID_SLUG"
+  | "SLUG_CONFLICT"
+  | "INVALID_STATUS"
+  | "INVALID_VISIBILITY"
+  | "SCHEDULED_MISSING_OPEN_TIME"
+  | "INVALID_WINDOW"
+  | "INVALID_CAPACITY"
+  | "NO_QUESTIONS"
+  | "CHOICE_NO_OPTIONS"
+  | "INVALID_OPTION_ID"
+  | "INVALID_MULTISELECT_LIMITS"
+  | "INVALID_TEXT_LIMITS"
+  | "INVALID_NUMBER_LIMITS"
+  | "INVALID_RATING_LIMITS"
+  | "INVALID_DATE_LIMITS"
+  | "INVALID_TIME_LIMITS"
+  | "INVALID_FILE_CONFIG"
+  | "RULE_INVALID_CONDITION"
+  | "RULE_NESTING_TOO_DEEP"
+  | "RULE_MISSING_FIELD"
+  | "RULE_INVALID_OPERATOR"
+  | "RULE_MISSING_OPTION"
+  | "RULE_INVALID_VALUE"
+  | "RULE_INVALID_ACTION"
+  | "RULE_MISSING_TARGET"
+  | "RULE_INVALID_JUMP_ORDER"
+  | "RULE_CIRCULAR_SHOW";
+
+export interface PublishFormIssue {
+  readonly code: PublishFormIssueCode;
+  readonly message: string;
+  readonly itemId?: string;
+  readonly ruleId?: string;
+}
+
+export type PublishFormResult =
+  | {
+      readonly ok: true;
+      readonly formId: string;
+      readonly version: number;
+      readonly revision: number;
+      readonly publishedAt: string;
+    }
+  | {
+      readonly ok: false;
+      readonly error: "INVALID_FORM";
+      readonly issues: readonly PublishFormIssue[];
+    };
+
+export interface CloseFormResult {
+  readonly ok: true;
   readonly formId: string;
-  readonly version: number;
+  readonly status: "closed";
   readonly revision: number;
-  readonly publishedAt: string;
+  readonly updatedAt: string;
 }
 
 /** Reusable template definition stored in the templates table. */

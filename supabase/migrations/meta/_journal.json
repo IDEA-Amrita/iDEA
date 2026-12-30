@@ -43,6 +43,20 @@
       "when": 1798434245637,
       "tag": "20261228050405_form_definition_functions",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798625191522,
+      "tag": "20261230100631_add_forms_draft_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798625192103,
+      "tag": "20261230100632_fix_form_draft_isolation_and_publish_validation",
+      "breakpoints": true
     }
   ]
 }
