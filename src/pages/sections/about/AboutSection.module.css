@@ -3,12 +3,27 @@
     position: relative;
     display: grid;
     min-height: 100dvh;
-    grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
+
+    grid-template-columns:
+      minmax(0, 1.1fr)
+      minmax(18rem, 0.9fr);
+
+    grid-template-rows: auto auto;
+
     align-items: center;
-    gap: clamp(var(--space-5), 4vw, var(--space-8));
+    align-content: start;
+
+    column-gap: clamp(var(--space-5), 4vw, var(--space-8));
+    row-gap: var(--space-6);
+
     padding: var(--section-padding-y) var(--page-gutter);
   }
 
+  .announcements {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
   .content {
     display: flex;
     max-width: var(--content-reading);

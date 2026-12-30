@@ -1,4 +1,4 @@
-import type { LogicRule } from "./logic";
+import type { LogicRule } from "./logic.ts";
 
 /**
  * Shared Form Contract (Nithin & Shivaditya).

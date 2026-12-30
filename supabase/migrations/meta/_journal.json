@@ -49,6 +49,8 @@
       "version": "7",
       "when": 1798625191522,
       "tag": "20261230100631_add_forms_draft_settings",
+      "when": 1798541336103,
+      "tag": "20261229104856_create_announcements",
       "breakpoints": true
     },
     {
@@ -56,6 +58,8 @@
       "version": "7",
       "when": 1798625192103,
       "tag": "20261230100632_fix_form_draft_isolation_and_publish_validation",
+      "when": 1798541584731,
+      "tag": "20261229105304_announcements_grants_and_triggers",
       "breakpoints": true
     }
   ]
