@@ -57,6 +57,20 @@
       "when": 1798541584731,
       "tag": "20261229105304_announcements_grants_and_triggers",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798627597285,
+      "tag": "20261230104637_add_forms_draft_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798627606472,
+      "tag": "20261230104646_fix_form_draft_isolation_and_publish_validation",
+      "breakpoints": true
     }
   ]
 }

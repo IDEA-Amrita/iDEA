@@ -1,0 +1,2 @@
+ALTER TABLE "forms" ADD COLUMN "draft_settings" jsonb DEFAULT '{}'::jsonb NOT NULL;--> statement-breakpoint
+ALTER TABLE "forms" ADD CONSTRAINT "forms_draft_settings_is_object" CHECK (jsonb_typeof("forms"."draft_settings") = 'object');

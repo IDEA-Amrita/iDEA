@@ -42,6 +42,10 @@ export const forms = pgTable(
       .$type<Record<string, unknown>>()
       .notNull()
       .default(sql`'{}'::jsonb`),
+    draftSettings: jsonb("draft_settings")
+      .$type<Record<string, unknown>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
     revision: integer("revision").notNull().default(1),
     publishedVersion: integer("published_version"),
     hasUnpublishedChanges: boolean("has_unpublished_changes")
@@ -85,6 +89,10 @@ export const forms = pgTable(
     check(
       "forms_settings_is_object",
       sql`jsonb_typeof(${table.settings}) = 'object'`,
+    ),
+    check(
+      "forms_draft_settings_is_object",
+      sql`jsonb_typeof(${table.draftSettings}) = 'object'`,
     ),
     check("forms_revision_positive", sql`${table.revision} >= 1`),
     check(
