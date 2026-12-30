@@ -1,6 +1,6 @@
 {
-  "id": "fe8bb3bb-d51f-498b-b5b1-c368bf6acfea",
-  "prevId": "c252f4a3-c03d-4d1c-a5c7-e06920cdf13a",
+  "id": "3be9c953-0e02-4746-852c-3592adeac9d0",
+  "prevId": "dfc3ff9a-8575-4513-b33b-653e754b9598",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -78,9 +78,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "audit_logs_entity_idx": {
           "name": "audit_logs_entity_idx",
@@ -99,9 +99,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "audit_logs_action_created_at_idx": {
           "name": "audit_logs_action_created_at_idx",
@@ -120,9 +120,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "audit_logs_actor_id_idx": {
           "name": "audit_logs_actor_id_idx",
@@ -141,25 +141,25 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "audit_logs_actor_id_users_id_fk": {
           "name": "audit_logs_actor_id_users_id_fk",
           "tableFrom": "audit_logs",
+          "tableTo": "users",
+          "schemaTo": "auth",
           "columnsFrom": [
             "actor_id"
           ],
-          "tableTo": "users",
-          "schemaTo": "auth",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "onDelete": "set null",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -255,25 +255,25 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "site_settings_updated_by_users_id_fk": {
           "name": "site_settings_updated_by_users_id_fk",
           "tableFrom": "site_settings",
+          "tableTo": "users",
+          "schemaTo": "auth",
           "columnsFrom": [
             "updated_by"
           ],
-          "tableTo": "users",
-          "schemaTo": "auth",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "onDelete": "set null",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -330,6 +330,209 @@
         "site_settings_key_format": {
           "name": "site_settings_key_format",
           "value": "\"site_settings\".\"key\" ~ '^[a-z][a-z0-9_.-]{0,63}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.announcements": {
+      "name": "announcements",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "message": {
+          "name": "message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cta_label": {
+          "name": "cta_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "link": {
+          "name": "link",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "starts_at": {
+          "name": "starts_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scope": {
+          "name": "scope",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "ARRAY['all']::text[]"
+        },
+        "priority": {
+          "name": "priority",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "enabled": {
+          "name": "enabled",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "dismissible": {
+          "name": "dismissible",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "announcements_visibility_idx": {
+          "name": "announcements_visibility_idx",
+          "columns": [
+            {
+              "expression": "enabled",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "priority",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            },
+            {
+              "expression": "starts_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "anon can read active announcements": {
+          "name": "anon can read active announcements",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "anon"
+          ],
+          "using": "\n        \"announcements\".\"enabled\" = true\n        and \"announcements\".\"starts_at\" <= now()\n        and (\n          \"announcements\".\"expires_at\" is null\n          or \"announcements\".\"expires_at\" > now()\n        )\n      "
+        },
+        "authenticated can read active announcements and admins read all": {
+          "name": "authenticated can read active announcements and admins read all",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "authenticated"
+          ],
+          "using": "\n          (\n            \"announcements\".\"enabled\" = true\n            and \"announcements\".\"starts_at\" <= now()\n            and (\n              \"announcements\".\"expires_at\" is null\n              or \"announcements\".\"expires_at\" > now()\n            )\n          )\n          or (select public.is_admin())\n        "
+        },
+        "admins can insert announcements": {
+          "name": "admins can insert announcements",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "authenticated"
+          ],
+          "withCheck": "(select public.is_admin())"
+        },
+        "admins can update announcements": {
+          "name": "admins can update announcements",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "(select public.is_admin())",
+          "withCheck": "(select public.is_admin())"
+        },
+        "admins can delete announcements": {
+          "name": "admins can delete announcements",
+          "as": "PERMISSIVE",
+          "for": "DELETE",
+          "to": [
+            "authenticated"
+          ],
+          "using": "(select public.is_admin())"
+        }
+      },
+      "checkConstraints": {
+        "announcements_title_not_empty": {
+          "name": "announcements_title_not_empty",
+          "value": "length(btrim(\"announcements\".\"title\")) > 0"
+        },
+        "announcements_message_not_empty": {
+          "name": "announcements_message_not_empty",
+          "value": "length(btrim(\"announcements\".\"message\")) > 0"
+        },
+        "announcements_window_valid": {
+          "name": "announcements_window_valid",
+          "value": "\"announcements\".\"expires_at\" is null\n          or \"announcements\".\"expires_at\" > \"announcements\".\"starts_at\""
+        },
+        "announcements_priority_non_negative": {
+          "name": "announcements_priority_non_negative",
+          "value": "\"announcements\".\"priority\" >= 0"
+        },
+        "announcements_scope_not_empty": {
+          "name": "announcements_scope_not_empty",
+          "value": "cardinality(\"announcements\".\"scope\") > 0"
+        },
+        "announcements_scope_valid": {
+          "name": "announcements_scope_valid",
+          "value": "array_position(\"announcements\".\"scope\", null) is null\n          and (\n            \"announcements\".\"scope\" = ARRAY['all']::text[]\n            or \"announcements\".\"scope\" <@ ARRAY[\n              'home', 'about', 'team', 'alumni',\n              'events', 'projects', 'resources'\n            ]::text[]\n          )"
+        },
+        "announcements_cta_valid": {
+          "name": "announcements_cta_valid",
+          "value": "(\n            \"announcements\".\"cta_label\" is null\n            and \"announcements\".\"link\" is null\n          ) or (\n            \"announcements\".\"cta_label\" is not null\n            and length(btrim(\"announcements\".\"cta_label\")) > 0\n            and \"announcements\".\"link\" is not null\n            and \"announcements\".\"link\" ~* '^https?://[^[:space:]]+$'\n          )"
         }
       },
       "isRLSEnabled": false
@@ -393,26 +596,26 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "form_item_options_item_fk": {
           "name": "form_item_options_item_fk",
           "tableFrom": "form_item_options",
+          "tableTo": "form_items",
           "columnsFrom": [
             "form_id",
             "item_id"
           ],
-          "tableTo": "form_items",
           "columnsTo": [
             "form_id",
             "item_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -567,24 +770,24 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "form_items_form_id_forms_id_fk": {
           "name": "form_items_form_id_forms_id_fk",
           "tableFrom": "form_items",
+          "tableTo": "forms",
           "columnsFrom": [
             "form_id"
           ],
-          "tableTo": "forms",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -599,11 +802,11 @@
       "uniqueConstraints": {
         "form_items_form_id_key_unique": {
           "name": "form_items_form_id_key_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "form_id",
             "key"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {
@@ -733,24 +936,24 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "form_logic_rules_form_id_forms_id_fk": {
           "name": "form_logic_rules_form_id_forms_id_fk",
           "tableFrom": "form_logic_rules",
+          "tableTo": "forms",
           "columnsFrom": [
             "form_id"
           ],
-          "tableTo": "forms",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -858,24 +1061,24 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "form_previous_slugs_form_id_forms_id_fk": {
           "name": "form_previous_slugs_form_id_forms_id_fk",
           "tableFrom": "form_previous_slugs",
+          "tableTo": "forms",
           "columnsFrom": [
             "form_id"
           ],
-          "tableTo": "forms",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -972,10 +1175,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"form_response_statuses\".\"is_default\" = true",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "form_response_statuses_form_id_sort_order_idx": {
           "name": "form_response_statuses_form_id_sort_order_idx",
@@ -994,24 +1197,24 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "form_response_statuses_form_id_forms_id_fk": {
           "name": "form_response_statuses_form_id_forms_id_fk",
           "tableFrom": "form_response_statuses",
+          "tableTo": "forms",
           "columnsFrom": [
             "form_id"
           ],
-          "tableTo": "forms",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -1026,11 +1229,11 @@
       "uniqueConstraints": {
         "form_response_statuses_form_id_label_unique": {
           "name": "form_response_statuses_form_id_label_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "form_id",
             "label"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {
@@ -1166,9 +1369,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "form_templates_created_by_idx": {
           "name": "form_templates_created_by_idx",
@@ -1181,9 +1384,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "form_templates_updated_by_idx": {
           "name": "form_templates_updated_by_idx",
@@ -1196,39 +1399,39 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "form_templates_created_by_users_id_fk": {
           "name": "form_templates_created_by_users_id_fk",
           "tableFrom": "form_templates",
+          "tableTo": "users",
+          "schemaTo": "auth",
           "columnsFrom": [
             "created_by"
           ],
-          "tableTo": "users",
-          "schemaTo": "auth",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "onDelete": "set null",
+          "onUpdate": "no action"
         },
         "form_templates_updated_by_users_id_fk": {
           "name": "form_templates_updated_by_users_id_fk",
           "tableFrom": "form_templates",
+          "tableTo": "users",
+          "schemaTo": "auth",
           "columnsFrom": [
             "updated_by"
           ],
-          "tableTo": "users",
-          "schemaTo": "auth",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "onDelete": "set null",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1339,49 +1542,49 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "form_versions_form_id_forms_id_fk": {
           "name": "form_versions_form_id_forms_id_fk",
           "tableFrom": "form_versions",
+          "tableTo": "forms",
           "columnsFrom": [
             "form_id"
           ],
-          "tableTo": "forms",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "form_versions_published_by_users_id_fk": {
           "name": "form_versions_published_by_users_id_fk",
           "tableFrom": "form_versions",
+          "tableTo": "users",
+          "schemaTo": "auth",
           "columnsFrom": [
             "published_by"
           ],
-          "tableTo": "users",
-          "schemaTo": "auth",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "onDelete": "set null",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "form_versions_form_id_version_unique": {
           "name": "form_versions_form_id_version_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "form_id",
             "version"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {
@@ -1562,9 +1765,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "forms_created_by_idx": {
           "name": "forms_created_by_idx",
@@ -1577,9 +1780,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "forms_updated_by_idx": {
           "name": "forms_updated_by_idx",
@@ -1592,49 +1795,49 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "forms_created_by_users_id_fk": {
           "name": "forms_created_by_users_id_fk",
           "tableFrom": "forms",
+          "tableTo": "users",
+          "schemaTo": "auth",
           "columnsFrom": [
             "created_by"
           ],
-          "tableTo": "users",
-          "schemaTo": "auth",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "onDelete": "set null",
+          "onUpdate": "no action"
         },
         "forms_updated_by_users_id_fk": {
           "name": "forms_updated_by_users_id_fk",
           "tableFrom": "forms",
+          "tableTo": "users",
+          "schemaTo": "auth",
           "columnsFrom": [
             "updated_by"
           ],
-          "tableTo": "users",
-          "schemaTo": "auth",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "onDelete": "set null",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "forms_slug_unique": {
           "name": "forms_slug_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "slug"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {
@@ -1732,10 +1935,10 @@
   },
   "enums": {},
   "schemas": {},
-  "views": {},
   "sequences": {},
   "roles": {},
   "policies": {},
+  "views": {},
   "_meta": {
     "columns": {},
     "schemas": {},
