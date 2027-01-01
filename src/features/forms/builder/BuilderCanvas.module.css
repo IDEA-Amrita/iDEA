@@ -1,0 +1,96 @@
+@layer components {
+  .canvas {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .formHeader {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    background: var(--color-surface-card);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .formTitle {
+    font-size: var(--text-heading-sm);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .formDescription {
+    font-size: var(--text-body);
+    color: var(--color-text-secondary);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .emptyState {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+    padding: var(--space-7) var(--space-5);
+    text-align: center;
+    background: var(--color-surface-card);
+    border: var(--border-strong) dashed var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .emptyHeading {
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .emptyCopy {
+    max-width: 34rem;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .quickStart {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+
+  .quickButton {
+    min-height: var(--control-sm);
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: var(--border-thin) solid var(--color-border-strong);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .quickButton:hover {
+    border-color: var(--color-action);
+    background: var(--color-surface-accent);
+  }
+
+  .quickButton:focus-visible {
+    outline: 2px solid var(--color-action);
+    outline-offset: 2px;
+  }
+}
