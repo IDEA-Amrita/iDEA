@@ -1,0 +1,270 @@
+@layer components {
+  .card {
+    display: grid;
+    background: var(--color-surface);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+  }
+
+  .card:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .cardSelected {
+    border: var(--border-strong) solid var(--color-action);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .cardSection {
+    background: var(--color-surface-accent);
+  }
+
+  .cardPageBreak {
+    border-style: dashed;
+    background: var(--color-surface-subtle);
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border-bottom: var(--border-thin) solid var(--color-border);
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .orderTag {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .typeBadge,
+  .requiredBadge,
+  .privacyBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+  }
+
+  .typeBadge {
+    color: var(--color-text-secondary);
+    background: var(--color-surface-subtle);
+  }
+
+  .requiredBadge {
+    color: var(--color-error);
+    border: var(--border-thin) solid var(--color-error);
+  }
+
+  .privacyBadge {
+    color: var(--color-text-secondary);
+    border: var(--border-thin) solid var(--color-border);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .actionButton {
+    min-height: 2rem;
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    background: var(--color-surface-card);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .actionButton:hover:not(:disabled) {
+    color: var(--color-text);
+    border-color: var(--color-border-strong);
+  }
+
+  .actionButton:focus-visible {
+    outline: 2px solid var(--color-action);
+    outline-offset: 2px;
+  }
+
+  .deleteButton:hover:not(:disabled) {
+    color: var(--color-error);
+    border-color: var(--color-error);
+  }
+
+  .selectArea {
+    display: grid;
+    gap: var(--space-2);
+    width: 100%;
+    padding: var(--space-4);
+    text-align: left;
+    color: var(--color-text);
+    background: transparent;
+    border: 0;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    cursor: pointer;
+  }
+
+  .selectArea:focus-visible {
+    outline: 2px solid var(--color-action);
+    outline-offset: -2px;
+  }
+
+  .titleRow {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-1);
+  }
+
+  .label {
+    font-size: var(--text-body);
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .requiredMark {
+    color: var(--color-error);
+    font-weight: 700;
+  }
+
+  .helpText {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .preview {
+    margin-top: var(--space-1);
+  }
+
+  .inputPreview,
+  .textareaPreview,
+  .filePreview {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    background: var(--color-surface-card);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .textareaPreview {
+    min-height: 3.5rem;
+  }
+
+  .filePreview {
+    border-style: dashed;
+  }
+
+  .optionList {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .optionPill,
+  .optionPillMuted {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+    border-radius: var(--radius-pill);
+    border: var(--border-thin) solid var(--color-border);
+    background: var(--color-surface-card);
+    color: var(--color-text-secondary);
+  }
+
+  .optionPillMuted {
+    border-style: dashed;
+    color: var(--color-text-muted);
+  }
+
+  .warningHint {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-error);
+  }
+
+  .ratingPreview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .ratingStep {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    background: var(--color-surface-card);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .checkboxPreview {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .checkboxBox {
+    width: 1rem;
+    height: 1rem;
+    border: var(--border-strong) solid var(--color-border);
+    border-radius: 0.25rem;
+    background: var(--color-surface);
+  }
+
+  .sectionPreview,
+  .previewMuted {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .pageBreakPreview {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .pageBreakLine {
+    flex: 1;
+    height: 1px;
+    border-top: 1px dashed var(--color-border-strong);
+  }
+
+  .pageBreakLabel {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+}
