@@ -472,6 +472,15 @@
     // },
   },
 
+  // Each function checks its own caller, so that visitors who are not signed in can upload files.
+  "functions": {
+    "create-upload-url": { "verify_jwt": false },
+    "verify-upload": { "verify_jwt": false },
+    "create-download-urls": { "verify_jwt": false },
+    "delete-upload": { "verify_jwt": false },
+    "cleanup-uploads": { "verify_jwt": false },
+  },
+
   "analytics": {
     "enabled": false,
     "port": 54327,
