@@ -6,12 +6,12 @@ import {
   type FormItemType,
 } from "../shared/types";
 import BuilderCanvas from "./BuilderCanvas";
+import FieldEditor from "./FieldEditor";
 import FieldPalette from "./FieldPalette";
 import {
   createDefaultItem,
   deleteItem,
   duplicateItem,
-  getItemTypeMeta,
   insertItem,
   moveItem,
 } from "./itemFactory";
@@ -178,47 +178,13 @@ export default function FormBuilder({
               selectedItem,
               onUpdateItem: handleUpdateItem,
             })
-          ) : selectedItem ? (
-            <div className={styles.inspectorBody}>
-              <h2 className={styles.inspectorHeading}>Selected field</h2>
-              <dl className={styles.summaryList}>
-                <div>
-                  <dt>Label</dt>
-                  <dd>{selectedItem.label}</dd>
-                </div>
-                <div>
-                  <dt>Type</dt>
-                  <dd>{getItemTypeMeta(selectedItem.type).label}</dd>
-                </div>
-                <div>
-                  <dt>Export key</dt>
-                  <dd className={styles.mono}>{selectedItem.key}</dd>
-                </div>
-                {isQuestionFieldItem(selectedItem) && (
-                  <>
-                    <div>
-                      <dt>Required</dt>
-                      <dd>{selectedItem.required ? "Yes" : "No"}</dd>
-                    </div>
-                    <div>
-                      <dt>Browser autosave</dt>
-                      <dd>
-                        {selectedItem.excludeFromSavedProgress
-                          ? "Excluded (Don't save in browser)"
-                          : "Enabled"}
-                      </dd>
-                    </div>
-                  </>
-                )}
-              </dl>
-            </div>
           ) : (
-            <div className={styles.inspectorEmpty}>
-              <h2 className={styles.inspectorHeading}>Field inspector</h2>
-              <p className={styles.inspectorHint}>
-                Select a field on the canvas to inspect or edit its settings.
-              </p>
-            </div>
+            <FieldEditor
+              item={selectedItem}
+              allItems={definition.items}
+              uploadDefaults={definition.settings.uploadDefaults}
+              onUpdateItem={handleUpdateItem}
+            />
           )}
         </aside>
       </div>
