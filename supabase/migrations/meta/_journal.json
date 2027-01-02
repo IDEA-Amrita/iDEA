@@ -71,6 +71,41 @@
       "when": 1798627606472,
       "tag": "20261230104646_fix_form_draft_isolation_and_publish_validation",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798828598254,
+      "tag": "20270101183638_create_form_uploads",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798828687791,
+      "tag": "20270101183807_form_upload_functions",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1798828689232,
+      "tag": "20270101183809_upload_attachment",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798828690675,
+      "tag": "20270101183810_upload_schedules",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798828692109,
+      "tag": "20270101183812_file_manager",
+      "breakpoints": true
     }
   ]
 }
