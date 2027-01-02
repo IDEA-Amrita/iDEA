@@ -1,0 +1,270 @@
+@layer components {
+  .page {
+    display: grid;
+    width: 100%;
+    max-width: var(--content-wide);
+    min-width: 0;
+    gap: var(--space-6);
+    padding: var(--space-6) var(--page-gutter);
+    margin-inline: auto;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  .title {
+    font-size: var(--text-heading);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: var(--leading-tight);
+  }
+
+  .heading {
+    font-size: var(--text-heading-sm);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .usage,
+  .list {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-card);
+  }
+
+  .usage:is([data-level="critical"], [data-level="stopped"]) {
+    border-color: var(--color-error);
+  }
+
+  .total {
+    font-size: var(--text-body);
+  }
+
+  .meter {
+    width: 100%;
+    height: 1rem;
+  }
+
+  .warning {
+    font-weight: 600;
+  }
+
+  .usage:is([data-level="critical"], [data-level="stopped"]) .warning {
+    color: var(--color-error);
+  }
+
+  .forms {
+    display: grid;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .forms li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--space-4);
+    border-top: var(--border-thin) solid var(--color-border);
+  }
+
+  .link {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    color: var(--color-text);
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+    background: none;
+    cursor: pointer;
+  }
+
+  .link:hover {
+    color: var(--color-action);
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: var(--space-3);
+  }
+
+  .search {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: flex-end;
+    gap: var(--space-2);
+  }
+
+  .search .filter {
+    flex: 1;
+  }
+
+  .filter {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-1);
+    font-weight: 600;
+  }
+
+  .filter :is(input, select) {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-strong) solid var(--color-text-muted);
+    border-radius: var(--radius-sm);
+    /* iPhones zoom into the page when an input's text is under 1rem. */
+    font-size: 1rem;
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+
+  .page :is(input, select, .link):focus-visible {
+    outline-color: var(--color-action);
+  }
+
+  .toolbar,
+  .pages,
+  .dialogActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .toolbar {
+    min-height: 2.75rem;
+    font-weight: 600;
+  }
+
+  .notice:empty {
+    display: none;
+  }
+
+  .message {
+    display: grid;
+    padding: var(--space-6) var(--space-4);
+    justify-items: center;
+    gap: var(--space-3);
+    color: var(--color-text-secondary);
+    text-align: center;
+  }
+
+  .scroll {
+    /* Holds the hidden heading, which would widen the page on a phone. */
+    position: relative;
+    min-width: 0;
+    overflow-x: auto;
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+  }
+
+  .scroll[aria-busy="true"] {
+    opacity: 0.6;
+  }
+
+  .table {
+    width: 100%;
+    min-width: 56rem;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .table :is(th, td) {
+    padding: var(--space-2) var(--space-3);
+    vertical-align: middle;
+  }
+
+  .table td {
+    border-top: var(--border-thin) solid var(--color-border);
+  }
+
+  .table .link {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+
+  .table input {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--color-action);
+  }
+
+  .name,
+  .detail {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  .name {
+    min-width: 12rem;
+    font-weight: 600;
+  }
+
+  .detail {
+    color: var(--color-text-muted);
+  }
+
+  .state {
+    display: inline-block;
+    padding: 0 var(--space-2);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+
+  .state[data-status="attached"] {
+    border-color: var(--color-action);
+    background: var(--color-surface-accent);
+  }
+
+  .state[data-status="failed"] {
+    color: var(--color-error);
+    border-color: var(--color-error);
+  }
+
+  .dialog {
+    width: min(28rem, calc(100vw - 2rem));
+    max-width: none;
+    padding: var(--space-5);
+    margin: auto;
+    border: var(--border-thin) solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+
+  .dialog::backdrop {
+    background: #0e0e0e99;
+  }
+
+  .dialogForm {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .dialogActions {
+    justify-content: flex-end;
+  }
+
+  .screenReaderOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
