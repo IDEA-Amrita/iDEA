@@ -94,9 +94,9 @@ describe("FormBuilder", () => {
     const inspector = screen.getByRole("complementary", {
       name: "Field inspector",
     });
-    expect(
-      within(inspector).getByText("Short answer (copy)"),
-    ).toBeInTheDocument();
+    expect(within(inspector).getByLabelText("Label")).toHaveValue(
+      "Short answer (copy)",
+    );
 
     // Delete all 3 cards and return to empty state
     await user.click(
@@ -141,5 +141,43 @@ describe("FormBuilder", () => {
       ({ impact }) => impact && ["serious", "critical"].includes(impact),
     );
     expect(highImpact).toEqual([]);
+  });
+
+  it("live-updates the selected field on the canvas when edited in FieldEditor", async () => {
+    const onChange = vi.fn();
+    const { user } = renderWithProviders(
+      <FormBuilder initialDefinition={makeEmptyForm()} onChange={onChange} />,
+    );
+
+    const palette = screen.getByRole("complementary", {
+      name: "Field palette",
+    });
+    await user.click(
+      within(palette).getByRole("button", { name: /Short text/i }),
+    );
+
+    const inspector = screen.getByRole("complementary", {
+      name: "Field inspector",
+    });
+    const canvas = screen.getByRole("region", { name: "Form canvas" });
+
+    const labelInput = within(inspector).getByLabelText("Label");
+    await user.clear(labelInput);
+    await user.type(labelInput, "Full name");
+    await user.click(
+      within(inspector).getByRole("checkbox", { name: /Required/i }),
+    );
+    await user.click(
+      within(inspector).getByRole("checkbox", {
+        name: /Don't save in browser/i,
+      }),
+    );
+
+    expect(within(canvas).getByText("Full name")).toBeInTheDocument();
+    expect(within(canvas).getByText("Required")).toBeInTheDocument();
+    expect(
+      within(canvas).getByText("Not saved in browser"),
+    ).toBeInTheDocument();
+    expect(onChange).toHaveBeenCalled();
   });
 });
