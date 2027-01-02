@@ -1,3 +1,4 @@
+import { evaluateLogic } from "../shared/logic";
 import {
   isQuestionFieldItem,
   type FieldAnswerValue,
@@ -6,10 +7,12 @@ import {
 } from "../shared/types";
 import Question from "./Question";
 import styles from "./FormRenderer.module.css";
-import { sortByOrder } from "./sortByOrder";
 
 interface FormRendererProps {
-  form: Pick<PublicFormDefinition, "title" | "description" | "items">;
+  form: Pick<
+    PublicFormDefinition,
+    "title" | "description" | "items" | "logicRules"
+  >;
   answers: FormAnswers;
   /** Error messages by question ID. */
   errors?: Readonly<Record<string, string>>;
@@ -23,7 +26,8 @@ export default function FormRenderer({
   errors = {},
   onAnswer,
 }: FormRendererProps) {
-  const questions = sortByOrder(form.items.filter(isQuestionFieldItem));
+  const { items } = evaluateLogic(form.items, form.logicRules, answers);
+  const questions = items.filter(isQuestionFieldItem);
 
   return (
     <div className={styles.form}>
